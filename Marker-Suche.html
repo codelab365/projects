@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marker-Suche, Paletten &amp; Techniken – Alkoholmarker</title>
+<style>
+  :root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1f;--mut:#6b6b70;--line:#dcdad2;--acc:#3b5bdb}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 16px 10px;border-bottom:1px solid var(--line)}
+  h1{font-size:1.15rem;margin:0 0 10px}
+  .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+  .tab{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 13px;font-size:.9rem;cursor:pointer;white-space:nowrap}
+  .tab.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+  .search{display:flex;gap:8px;margin-top:10px}
+  #q{flex:1;font-size:1.25rem;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;min-width:0}
+  #q:focus{outline:none;border-color:var(--acc)}
+  button.sec{border:0;background:#e9e7df;border-radius:12px;padding:8px 14px;font-size:.95rem;cursor:pointer}
+  #clear{padding:0 16px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:.82rem;cursor:pointer;display:flex;align-items:center;gap:6px}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+  #info{font-size:.82rem;color:var(--mut);margin-top:8px}
+  main{padding:12px 16px 90px;max-width:1100px;margin:0 auto}
+  .pane{display:none}.pane.on{display:block}
+  section{margin-top:18px}
+  h2{font-size:1rem;margin:0 0 8px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  h2 small{color:var(--mut);font-weight:400}
+  h3{font-size:.95rem;margin:16px 0 6px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+  .m{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;gap:10px;align-items:center;text-align:left;font:inherit;color:inherit;width:100%}
+  button.m{cursor:pointer}
+  button.m.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset;background:#eef2ff}
+  .sw{width:44px;height:44px;border-radius:9px;border:1px solid rgba(0,0,0,.2);flex:none}
+  .n{font-weight:700;font-size:1.25rem;line-height:1}
+  .nm{font-size:.72rem;color:var(--mut);margin-top:3px}
+  mark{background:#ffe27a;border-radius:3px;padding:0 1px}
+  #none{display:none;text-align:center;color:var(--mut);padding:50px 0}
+  .note{font-size:.75rem;color:var(--mut);margin-top:24px}
+  select{font-size:1.05rem;padding:11px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;max-width:100%}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .tip{background:#fff8e1;border:1px solid #f1dfa0;border-radius:12px;padding:10px 12px;font-size:.9rem;margin:10px 0}
+  .role{font-size:.8rem;font-weight:600;color:var(--mut);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+  #bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px;display:none;gap:10px;align-items:center;z-index:6}
+  #bar.on{display:flex}
+  #barlist{flex:1;font-weight:600;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  button.pri{border:0;background:var(--acc);color:#fff;border-radius:10px;padding:9px 14px;font-size:.9rem;cursor:pointer}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:0}
+  summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"＋";color:var(--mut)}
+  details[open] summary::after{content:"–"}
+  details .body{padding:0 14px 12px;font-size:.92rem;line-height:1.5}
+  details ul,details ol{margin:6px 0 6px 18px;padding:0}
+  .lvl{font-size:.7rem;font-weight:600;border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+  .lvl.a{background:#dff5e3;color:#1e6b34}.lvl.f{background:#e6e0fb;color:#4a2fa0}
+  .try{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:.8rem;color:var(--mut)}
+  .tc{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:2px 9px 2px 3px;background:#fff;color:var(--ink);font-weight:600}
+  .tc i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.25);display:inline-block}
+  .demo{display:flex;gap:6px;margin:8px 0}
+  .demo div{flex:1;height:34px;border-radius:8px;border:1px solid rgba(0,0,0,.15);font-size:.7rem;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2px;color:#fff;text-shadow:0 0 3px #000}
+  .lab{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+  .lab .box{height:90px;border-radius:12px;border:1px solid rgba(0,0,0,.2);display:flex;align-items:flex-end;padding:6px 8px;font-size:.78rem;font-weight:600}
+  .ill{margin:0 0 10px}.ill .cap{font-size:.7rem;color:var(--mut);margin-top:4px}
+  .src{font-size:.78rem;color:var(--mut)}
+  .src a{color:var(--mut)}
+  @media print{header{position:static}.chips,#clear,#bar{display:none}.m{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎨 Alkoholmarker – Suche, Paletten &amp; Techniken</h1>
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-t="suche">Nummernsuche</button>
+    <button class="tab" data-t="paletten">Motiv-Paletten</button>
+    <button class="tab" data-t="technik">Maltechniken</button>
+    <button class="tab" data-t="overlay">Overlay-Labor</button>
+  </div>
+  <div id="searchbar">
+    <div class="search">
+      <input id="q" type="search" inputmode="search" placeholder="Nummer oder Farbname, z. B. 159 oder Violet" autocomplete="off">
+      <button id="clear" class="sec" type="button">✕</button>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div id="info"></div>
+  </div>
+</header>
+
+<main>
+  <div class="pane on" id="p-suche">
+    <div id="out"></div>
+    <div id="none">Keine Marker gefunden.</div>
+  </div>
+
+  <div class="pane" id="p-paletten">
+    <div class="row">
+      <label for="motiv"><b>Motiv wählen:</b></label>
+      <select id="motiv"></select>
+    </div>
+    <div id="pal"></div>
+  </div>
+
+  <div class="pane" id="p-technik">
+    <div class="row">
+      <div class="chips" style="margin:0" id="tchips"></div>
+    </div>
+    <div id="tech"></div>
+    <p class="src" id="srcs"></p>
+  </div>
+
+  <div class="pane" id="p-overlay">
+    <h2>Overlay-Labor: Farbe über Farbe</h2>
+    <p style="font-size:.92rem;line-height:1.5;margin-top:0">Alkoholtinte ist halbtransparent: Legst du eine Farbe über eine andere, mischen sie sich optisch, ähnlich wie Farbfolien. Die Simulation unten rechnet das grob nach (Multiplikation der Farben). Echte Tinte kann abweichen, die Reihenfolge und die Anzahl der Schichten spielen mit. Teste die Kombination immer kurz auf deinem Swatch-Blatt.</p>
+    <div class="row">
+      <label>Unten (zuerst): <select id="ovA"></select></label>
+      <label>Darüber: <select id="ovB"></select></label>
+    </div>
+    <div class="lab">
+      <div class="box" id="boxA"></div>
+      <div class="box" id="boxB"></div>
+      <div class="box" id="boxC"></div>
+    </div>
+    <h3>Ideen zum Ausprobieren</h3>
+    <div class="chips" id="ideas"></div>
+    <h3>Schichten derselben Farbe</h3>
+    <p style="font-size:.9rem;margin:0 0 4px">Jede weitere Schicht macht den Ton dunkler und satter. So bekommst du aus einem einzigen Marker mehrere Helligkeitsstufen. Beispiel mit Nr. 70 Royal Blue:</p>
+    <div class="demo" id="layerdemo"></div>
+  </div>
+</main>
+
+<div id="bar">
+  <div id="barlist"></div>
+  <button class="pri" id="copy">Nummern kopieren</button>
+  <button class="sec" id="barclear">Leeren</button>
+</div>
+
+<script>
+/* ---------- Marker-Daten ---------- */
+const FAM = [
+ ["Rot","#C62828",[["01","Wine Red","#5A1F2B"],["02","Old Red","#7A1B3A"],["03","Rose Red","#D6336C"],["213","Dark Neo Pink","#EE5A4F"],["245","Barn Red","#9B1B30"],["247","Burgundy","#5E1A3A"],["264","Poppy Red","#E63946"]]],
+ ["Rosa & Pink","#D81B7A",[["06","Vivid Pink","#C2358F"],["07","Cosmos","#E8909E"],["09","Pale Pink","#E88CA8"],["137","Medium Pink","#F4C0CC"],["138","Light Pink","#B79AD6"],["198","Tender Pink","#F2B3C0"],["204","Dark Old Pink","#8A4A70"],["292","Magenta Deep","#A0309A"]]],
+ ["Orange & Gelb","#F59E0B",[["22","French Vermillion","#F57C1F"],["23","Orange","#F2561F"],["31","Dark Yellow","#F5A623"],["32","Deep Yellow","#F7A244"],["34","Yellow","#F2B01E"],["45","Canary Yellow","#F2C417"],["49","Pastel Green","#F5E29A"],["111","Macchiato","#E8703A"],["217","Papaya","#F4A261"],["222","Golden Yellow","#E8A02A"],["266","Amber","#EE5A2A"],["278","Terra Stone","#C8472F"],["279","Deep Saffron","#F08A1C"]]],
+ ["Haut & Braun","#8D5A3B",[["19","Chai Latte","#E8A39A"],["25","Salmon Pink","#F2CBA5"],["26","Pastel Peach","#F2C9B0"],["28","Fruit Pink","#F2B590"],["36","Cream","#F6D58E"],["91","Natural Oak","#7A3B2A"],["93","Burnt Orange","#5E3A2E"],["95","Burnt Sienna","#6B3A36"],["102","Raw Umber","#A67B6B"],["116","Clay","#B58B58"],["201","Old Rose","#8F6560"]]],
+ ["Grün","#2E9E5B",[["42","Bronze Green","#8A8040"],["43","Deep Olive Green","#3C5A47"],["47","Grass Green","#3DBB7E"],["48","Yellow Green","#A5D65A"],["53","Turquoise Green","#2F6F73"],["56","Mint Green","#1FB58F"],["58","Mint Green Light","#3FBF9B"],["59","Pale Green","#5DD39E"],["170","Bright Mint","#A8D8B9"],["171","Jade Green","#8ED8B0"],["242","Warm Green","#3E8E5A"]]],
+ ["Blau","#1E6FD9",[["60","Teal Green","#1EA5D8"],["63","Cerulean Blue","#1FA3E0"],["64","Indian Blue","#3A78B8"],["69","Prussian Blue","#1E2A5A"],["70","Royal Blue","#1F5FCC"],["71","Cobalt Blue","#2E3FA8"],["72","Napoleon Blue","#4A3FA0"],["74","Brilliant Blue","#3347C0"],["184","Teal Blue","#3A87A8"],["185","Pale Blue Light","#8FB4E6"],["189","Light Sky","#A9B6DC"],["191","Dark Sky","#2B3F8C"],["192","Winter Night","#1A1F40"],["195","Dark Denim Blue","#2B2530"],["271","Light Blue","#4AA8DC"],["273","Blue Berry","#5B4FC0"]]],
+ ["Violett & Lila","#7B3FB5",[["73","Ultra Marine","#6B3FB0"],["80","Grey Violet","#7B5A9A"],["81","Deep Violet","#7A3FB5"],["82","Light Violet","#8A2FB0"],["83","Lavender","#7A3A9E"],["85","Vivid Purple","#A32D9A"],["148","Neon Violet","#8E63D6"],["151","Purple Mauve","#9B3A7A"],["152","Periwinkle","#C9B5E6"],["153","Cute Lilac","#C48AD6"],["155","Plum","#5A3550"],["157","Galaxy Purple","#9C86D6"],["159","Electric Purple","#6B4CC0"],["274","Violet Dark","#5B3FA0"],["282","Peony Purple","#A58AD0"],["283","Peony Deep","#7A2F8F"]]],
+ ["Weiß, Grau & Schwarz","#555555",[["109","Pearl White","#F4F1EA"],["120","Black","#1A1A1A"],["CG7","Cool Grey 7","#4A4A55"],["CG9","Cool Grey 9","#2E2E36"],["GG3","Green Grey","#B8C4DC"],["WG2","Warm Grey","#B5ADB5"]]]
+];
+const MK = {};
+FAM.forEach(f => f[2].forEach(m => MK[m[0]] = {n:m[0], name:m[1], hex:m[2]}));
+
+/* ---------- Motiv-Paletten (nur deine Marker) ---------- */
+const MOTIVE = [
+ {t:"Wiese", tip:"Von hell nach dunkel arbeiten: erst die helle Grundfläche, dann Mitteltöne in Halmstrichen (Flick-Technik) nach oben, Schatten unten am Boden. Blümchen zuletzt als Tupfer.",
+  g:[["Licht & Sonne",["45","48"]],["Grundton",["59","47","242"]],["Schatten",["42","43"]],["Blümchen",["34","109","06","81"]]]},
+ {t:"Wald", tip:"Zuerst die helle Grundschicht, dann Laub in Tupfen oder Flicks schichten. Stämme von hell (102) nach dunkel (93) und Schatten auf der Seite weg vom Licht. Lichtflecken aussparen oder mit 45 anlegen.",
+  g:[["Licht",["48","45"]],["Laub",["47","242","42"]],["Tiefe & Schatten",["43","53","120"]],["Stämme",["102","91","95","93"]]]},
+ {t:"Fluss & Bach", tip:"Wasser in waagerechten Streifen von hell nach dunkel legen und Lücken für Glanzlichter lassen. Nass in Nass verblenden. Steine und Ufer in Grau und Braun, Pflanzen am Rand.",
+  g:[["Wasser hell",["271","185","189","170"]],["Wasser mittel",["60","63","184","64"]],["Tiefe",["69","191","192"]],["Ufer & Steine",["102","116","WG2","CG7"]],["Pflanzen",["242","43"]],["Glanz",["109"]]]},
+ {t:"Himmel (Tag)", tip:"Verlauf von oben (dunkler) nach unten (heller). Wolken als weiße Lücken lassen oder mit 109 anlegen, Wolkenschatten dezent in Grau oder Periwinkle.",
+  g:[["Horizont (hell)",["189","185","271"]],["Mitte",["63","74"]],["Oben (dunkler)",["64","70"]],["Wolken",["109","GG3","WG2","152"]]]},
+ {t:"Sonnenuntergang", tip:"Von der Sonne nach außen arbeiten: Gelb, Orange, Rot, Rosa, dann Violett und ganz oben Dunkelviolett. Die Übergänge nass in nass verblenden und mit der helleren Farbe zurückglätten.",
+  g:[["Sonne & Glühen",["45","34","32"]],["Orange",["22","23","217","279"]],["Rot & Rosa",["264","213","06","07","198"]],["Violett",["153","282","152"]],["Oben (dunkel)",["157","274","73"]]]},
+ {t:"Nachthimmel", tip:"Dunkle Töne zuerst am oberen Rand, zur Mitte hin aufhellen. Sterne und Mond als Papierweiß aussparen oder später mit weißem Gelstift setzen.",
+  g:[["Tiefes Blau",["192","69","195","191"]],["Mittelblau",["273","71","73","274"]],["Horizont",["283","82","153"]],["Mond & Sterne",["45","109"]]]},
+ {t:"Berge & Felsen", tip:"Lichtseite hell, Schattenseite eine Stufe dunkler. Für kühle Schatten Grau mit etwas Violett oder Blau mischen, Schnee vor allem durch Papierweiß.",
+  g:[["Fels",["116","102","WG2","CG7","CG9"]],["Schnee",["109","189","152"]],["Kühle Schatten",["157","80","185"]],["Bewuchs",["43","42","242"]],["Himmel",["271","63"]]]},
+ {t:"Blumen & Blüten", tip:"Pro Blüte drei Stufen: hell als Fläche, mittel in den Falten, dunkel nur an der Mitte. Blätter in zwei bis drei Grüntönen, den dunklen zuletzt.",
+  g:[["Rosa & Rot",["137","198","07","06","204","213","264"]],["Lila",["153","148","157","82"]],["Gelb",["34","45","31"]],["Blätter",["48","47","242","43"]]]},
+ {t:"Herbstlaub", tip:"Blatt für Blatt mit Gelb beginnen, dann Orange, an Rändern und Schattenstellen Rot und Braun darüberlegen. So entstehen warme Verläufe ganz ohne Blender.",
+  g:[["Gelb",["45","34","222"]],["Orange",["31","32","279","266","23"]],["Rot",["278","264","245"]],["Braun",["93","95","91","42"]],["Boden",["102","116"]]]},
+ {t:"Haut & Hauttöne", tip:"Heller Grundton als Fläche, dann Schatten in einem wärmeren, dunkleren Ton. Wangen und Lippen sehr dezent anlegen, lieber eine Schicht zu wenig als eine zu viel.",
+  g:[["Hell",["25","26","28","36","19"]],["Mittel",["116","111","217"]],["Schatten",["102","201","91","95"]],["Wangen & Lippen",["07","198","213"]],["Augen & Haar",["93","95","120"]]]}
+];
+
+/* ---------- Techniken ---------- */
+const TECH = [
+ // ---- Anfänger ----
+ {l:"a", t:"Papier wählen & Swatchen", b:"<ul><li>Nimm spezielles Marker-Papier oder glattes, schweres Papier. Normales Druckerpapier saugt zu viel auf und lässt die Farben matt wirken.</li><li>Lege vor dem Malen ein Swatch-Blatt an (das PDF) und teste Kombinationen, bevor sie ins Bild kommen.</li><li>Ausmalbuch: Immer ein Blatt Papier oder Karton hinter die Seite legen, die Tinte kann durchschlagen.</li></ul>"},
+ {l:"a", t:"Flächen gleichmäßig füllen", b:"<ul><li>Zuerst den Rand umfahren, dann die Fläche mit Pinsel- oder Keilspitze in einer fließenden Bewegung füllen, ohne abzusetzen.</li><li>Immer nass an nass weitermalen, so entstehen keine Streifen. Alkoholtinte trocknet schnell, arbeite zügig in kleinen Abschnitten.</li><li>Nicht zu lange auf einer Stelle bleiben, sonst wird das Papier gesättigt.</li></ul>"},
+ {l:"a", t:"Layering / Overlaying (Schichten)", b:"<p>Alkoholtinte ist halbtransparent. Jede weitere Schicht der gleichen Farbe wird dunkler, andere Farben darüber mischen sich optisch.</p><ol><li>Helle Farbe zuerst, dunkle darüber (nicht umgekehrt, die dunkle Farbe überdeckt sonst alles).</li><li>Kurz antrocknen lassen, wenn du scharfe Kanten möchtest. Gleich weitermalen, wenn es weicher werden soll.</li><li>Nicht zu viele Schichten: Das Papier wird sonst nass und die Farbe schmutzig.</li></ol><p>Im Reiter „Overlay-Labor“ kannst du Kombinationen deiner Marker simulieren.</p>", try:["171","56","242"]},
+ {l:"a", t:"Einfacher Verlauf mit zwei Farben", b:"<ol><li>Fläche mit der hellsten Farbe komplett füllen.</li><li>Die mittlere oder dunklere Farbe an einer Seite anlegen, solange die helle noch nass ist.</li><li>Den Übergang mit Hin-und-Her-Strichen oder kleinen Kreisen verblenden.</li><li>Zum Glätten noch einmal mit der hellsten Farbe über die Übergangszone gehen.</li></ol>", try:["185","63","70"]},
+ {l:"a", t:"Flicken & Feathern (Auslaufende Striche)", b:"<ul><li>Mit der Pinselspitze am Anfang etwas Druck, dann beim Ziehen leicht werden, der Strich läuft spitz aus.</li><li>Ideal für Gras, Fell, Haare, Blütenblätter und weiche Ränder.</li><li>Von der dunklen Farbe nach außen in die helle Fläche flicken, so entsteht ein weicher Übergang ohne Blender.</li></ul>", try:["47","242","43"]},
+ {l:"a", t:"Punkte, Schraffur & Tupfen", b:"<ul><li><b>Stippling:</b> viele kleine Punkte setzen, dicht für dunkle, locker für helle Bereiche. Gut für Kies, Sand, Laub, Texturen.</li><li><b>Schraffur:</b> eng nebeneinander gesetzte parallele Linien. Auch mit überkreuzten Linien (Kreuzschraffur) für Schatten.</li><li>Mit der Keilspitze kurz auftupfen für Baumkronen und Büsche.</li></ul>"},
+ {l:"a", t:"Farbverlauf-Hintergründe (Ombré)", b:"<p>Drei oder mehr Töne einer Farbfamilie in waagerechten oder senkrechten Streifen nebeneinander legen und die Kanten nass in nass ineinander ziehen. Perfekt für Himmel, Wasser und Hintergründe.</p>", try:["152","157","159","274"]},
+ {l:"a", t:"Papierweiß aussparen", b:"<p>Anders als bei Deckfarben gibt es bei Alkoholmarkern kein echtes Weiß. Plane Lichter, Glanzpunkte und Wolken von Anfang an als freie Fläche ein. Kleine Lichter kannst du am Ende mit einem weißen Gelstift ergänzen.</p>"},
+ {l:"a", t:"Einfache Effekte: Wasser, Kies, Bäume", b:"<ul><li><b>Wasser:</b> waagerechte Streifen in Blau- und Türkistönen, dazwischen weiße Lücken lassen.</li><li><b>Kies / Steine:</b> viele kleine Tupfen in Grau und Braun, leicht überlappend.</li><li><b>Bäume:</b> unregelmäßige Tupfen oder Flicks in zwei bis drei Grüntönen, die dunkle Farbe unten und innen.</li></ul>"},
+ // ---- Fortgeschrittene ----
+ {l:"f", t:"Drei-Ton-Schattierung", b:"<ol><li>Lichtquelle festlegen (z. B. oben links).</li><li>Helle Farbe als Grundfläche füllen.</li><li>Mittlere Farbe auf der Schattenseite einblenden.</li><li>Dunkle Farbe nur an den tiefsten Stellen, dann mit Mittelton verblenden.</li><li>Zuletzt mit der hellsten Farbe über alles gehen, damit es weich wird.</li></ol>", try:["137","07","264","245"]},
+ {l:"f", t:"Glazing (Lasieren) & Farbmischen auf dem Papier", b:"<ul><li>Dünne, transparente Schichten in unterschiedlichen Farben übereinanderlegen, bis die gewünschte Tiefe da ist.</li><li>Schatten wirken oft natürlicher, wenn sie einen Hauch Blau oder Violett enthalten statt reinem Grau oder Schwarz.</li><li>Lege dir eine Mischtabelle an: Jede Farbe über jede andere auf einem Testblatt, dann siehst du die Ergebnisse auf einen Blick.</li></ul>"},
+ {l:"f", t:"Underpainting (Unterlackierung)", b:"<p>Erst die Lokalfarben (z. B. Fell, Haut, Blätter) in hellen Tönen anlegen, dann Detail und Dunkelheit in mehreren Glasuren darüber aufbauen. So entsteht Tiefe, die an realistische Malerei erinnert.</p>"},
+ {l:"f", t:"Farblosen Blender nutzen, Lifting, Korrekturen", b:"<ul><li>Der farblose Blender löst Tinte wieder an: für weichere Verläufe, kleine Korrekturen, Glühen und aufgehellte Stellen (Lifting).</li><li>Er mischt <b>keine</b> Farben, er verdünnt nur.</li><li>Hast du keinen? Ein Wattestäbchen mit etwas Isopropylalkohol ersetzt ihn, oder du nimmst die hellste Farbe der Familie.</li></ul>"},
+ {l:"f", t:"Highlights setzen", b:"<ul><li>Möglichst Papierweiß aussparen.</li><li>Nachträglich: weißer Gelstift, Paint Marker oder weißer Buntstift.</li><li>Highlights immer in Richtung der Lichtquelle setzen, damit sie glaubwürdig wirken.</li></ul>"},
+ {l:"f", t:"Mixed Media: Buntstift, Fineliner, Aquarell", b:"<ul><li>Marker als schnelle Grundschicht, dann Buntstifte für Details und Texturen (spart Zeit gegenüber reiner Buntstiftmalerei).</li><li>Fineliner für Konturen und feine Linien, vorher auf Alkoholfestigkeit testen.</li><li>Aquarellhintergründe lassen sich mit Markerdetails kombinieren.</li></ul>"},
+ {l:"f", t:"Texturen: Fell, Federn, Haare", b:"<ul><li>Striche immer in Wuchsrichtung setzen, die Pinselspitze am Ende auslaufen lassen.</li><li>Kurzes Fell: kleine, dichte Flicks. Langes Fell oder Haare: längere, geschwungene Striche in mehreren Schichten.</li><li>Zuerst helle Ebenen, dann dunkle Strähnen und Schatten darüber, am Ende einzelne helle Härchen mit dem Blender oder Gelstift.</li></ul>"},
+ {l:"f", t:"Graustufen & neutrale Schatten", b:"<p>Kühle und warme Graustufen (CG7, CG9, WG2, GG3) eignen sich für Schatten, Stein, Metall und Nebel. Teste, ob sie mit leichten Farbtönen darüber wärmer oder kühler wirken. Für lebendige Schatten Grau mit einem Hauch Violett oder Blau kombinieren.</p>", try:["GG3","WG2","CG7","CG9"]},
+ {l:"f", t:"Tropfen- & Ausblüh-Effekt (Bloom)", b:"<p>Wenn du die Spitze kurz aufs Papier drückst, läuft die Tinte als weicher Fleck aus. Mit mehreren Farben nass in nass entstehen organische Muster für Blüten, Nebel oder abstrakte Hintergründe. Eher ein Experiment, probier es zuerst auf Reste-Papier.</p>"},
+ {l:"f", t:"Kontrast zum Schluss", b:"<p>Dunkle Akzente und tiefe Schatten erst am Ende setzen, wenn der Rest steht. Betrachte das Bild aus etwas Abstand: Fehlen Tiefen, kommen sie jetzt dazu. Das gibt dem Bild den „Pop“.</p>"}
+];
+const SOURCES = [
+ ["Altenew: Blending &amp; Layering","https://altenew.com/blogs/the-creative-corner/7-techniques-for-seamless-alcohol-marker-blending-and-color-transitions"],
+ ["Art is Fun: Anfängerverlauf","https://www.art-is-fun.com/how-to-use-alcohol-markers"],
+ ["Art is Fun: Realismus (Glazing / Underpainting)","https://www.art-is-fun.com/draw-realism-with-alcohol-markers"],
+ ["Arteza: Marker Drawing Techniques","https://arteza.com/blogs/articles/marker-drawing-techniques-to-improve-your-art"],
+ ["Stampin' Up!: Beginner's Guide","https://blog.stampinup.com/a-beginners-guide-to-using-alcohol-markers-in-crafting/"],
+ ["Skillshare Guide: Alkoholmarker","https://www.skillshare.com/en/blog/guide-how-to-use-alcohol-markers/"]
+];
+
+/* ---------- Helfer ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hex2rgb = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16));
+const rgb2hex = a => '#' + a.map(v => Math.round(v).toString(16).padStart(2,'0')).join('');
+function hl(text, q){
+  if(!q) return esc(text);
+  const i = text.toLowerCase().indexOf(q);
+  if(i < 0) return esc(text);
+  return esc(text.slice(0,i)) + '<mark>' + esc(text.slice(i,i+q.length)) + '</mark>' + esc(text.slice(i+q.length));
+}
+
+/* ---------- Tabs ---------- */
+function showTab(t){
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t));
+  $('searchbar').style.display = t === 'suche' ? 'block' : 'none';
+  window.scrollTo(0,0);
+}
+$('tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if(b) showTab(b.dataset.t); });
+
+/* ---------- Suche ---------- */
+let famFilter = null;
+function renderChips(){
+  $('chips').innerHTML = '<button class="chip'+(famFilter===null?' on':'')+'" data-f="">Alle</button>' +
+    FAM.map((f,i)=>'<button class="chip'+(famFilter===i?' on':'')+'" data-f="'+i+'"><span class="dot" style="background:'+f[1]+'"></span>'+esc(f[0])+'</button>').join('');
+}
+function renderSearch(){
+  const q = $('q').value.trim().toLowerCase();
+  let html = '', total = 0, all = 0;
+  FAM.forEach((f,i)=>{
+    all += f[2].length;
+    if(famFilter!==null && famFilter!==i) return;
+    const items = f[2].filter(m => !q || m[0].toLowerCase().includes(q) || m[1].toLowerCase().includes(q));
+    if(!items.length) return;
+    total += items.length;
+    html += '<section><h2><span class="dot" style="background:'+f[1]+'"></span>'+esc(f[0])+' <small>('+items.length+')</small></h2><div class="grid">' +
+      items.map(m => '<div class="m"><div class="sw" style="background:'+m[2]+'"></div><div><div class="n">'+hl(m[0],q)+'</div><div class="nm">'+hl(m[1],q)+'</div></div></div>').join('') + '</div></section>';
+  });
+  $('out').innerHTML = html;
+  $('none').style.display = total ? 'none' : 'block';
+  $('info').textContent = total + ' von ' + all + ' Markern';
+}
+$('q').addEventListener('input', renderSearch);
+$('clear').addEventListener('click', ()=>{ $('q').value=''; famFilter=null; renderChips(); renderSearch(); $('q').focus(); });
+$('chips').addEventListener('click', e=>{
+  const b = e.target.closest('.chip'); if(!b) return;
+  famFilter = b.dataset.f === '' ? null : +b.dataset.f;
+  renderChips(); renderSearch();
+});
+
+/* ---------- Paletten ---------- */
+const sel = new Set();
+$('motiv').innerHTML = MOTIVE.map((m,i)=>'<option value="'+i+'">'+esc(m.t)+'</option>').join('');
+function renderPal(){
+  const m = MOTIVE[+$('motiv').value];
+  let h = '<div class="tip">💡 ' + esc(m.tip) + '</div><p style="font-size:.85rem;color:var(--mut);margin:6px 0 0">Tippe auf Marker, um sie auszuwählen. Unten erscheint deine Auswahl zum Kopieren.</p>';
+  m.g.forEach(g => {
+    h += '<div class="role">' + esc(g[0]) + '</div><div class="grid">' +
+      g[1].map(n => { const k = MK[n]; return '<button type="button" class="m'+(sel.has(n)?' sel':'')+'" data-n="'+n+'"><div class="sw" style="background:'+k.hex+'"></div><div><div class="n">'+n+'</div><div class="nm">'+esc(k.name)+'</div></div></button>'; }).join('') + '</div>';
+  });
+  $('pal').innerHTML = h;
+  updateBar();
+}
+function updateBar(){
+  const list = [...sel];
+  $('bar').classList.toggle('on', list.length > 0);
+  $('barlist').textContent = list.length + ' gewählt: ' + list.join(', ');
+}
+$('motiv').addEventListener('change', renderPal);
+$('pal').addEventListener('click', e => {
+  const b = e.target.closest('.m'); if(!b) return;
+  const n = b.dataset.n;
+  sel.has(n) ? sel.delete(n) : sel.add(n);
+  renderPal();
+});
+$('barclear').addEventListener('click', () => { sel.clear(); renderPal(); });
+$('copy').addEventListener('click', () => {
+  const txt = [...sel].join(', ');
+  const done = () => { $('copy').textContent = 'Kopiert ✓'; setTimeout(()=>$('copy').textContent='Nummern kopieren',1500); };
+  if(navigator.clipboard) navigator.clipboard.writeText(txt).then(done, done); else done();
+});
+
+/* ---------- Techniken ---------- */
+/* ---------- Beispielbilder (schematische SVG-Skizzen mit deinen Farben) ---------- */
+const PAPER = '#fffdf8';
+const C = n => MK[n].hex;
+function rnd(seed){ let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+function svg(inner, defs){ return '<svg viewBox="0 0 260 100" role="img" aria-label="Beispielbild" style="width:100%;max-width:520px;height:auto;display:block;border-radius:10px;background:'+PAPER+';border:1px solid #e5e2d8"><defs>'+(defs||'')+'</defs>'+inner+'</svg>'; }
+function tx(x,y,t,a){ return '<text x="'+x+'" y="'+y+'" font-size="7" fill="#777" text-anchor="'+(a||'middle')+'" font-family="system-ui,sans-serif">'+t+'</text>'; }
+function lg(id,stops,x1,y1,x2,y2){ return '<linearGradient id="'+id+'" x1="'+(x1||0)+'" y1="'+(y1||0)+'" x2="'+(x2===undefined?1:x2)+'" y2="'+(y2||0)+'">'+stops.map((s,i)=>'<stop offset="'+(i/(stops.length-1))+'" stop-color="'+s+'"/>').join('')+'</linearGradient>'; }
+function hatch(x,y,w,h,step,col,op,cross){
+  let s='';
+  for(let k=-h;k<w;k+=step){ s+='<line x1="'+(x+k)+'" y1="'+(y+h)+'" x2="'+(x+k+h)+'" y2="'+y+'" stroke="'+col+'" stroke-width="1" opacity="'+op+'"/>'; if(cross) s+='<line x1="'+(x+k+h)+'" y1="'+(y+h)+'" x2="'+(x+k)+'" y2="'+y+'" stroke="'+col+'" stroke-width="1" opacity="'+op+'"/>'; }
+  return s;
+}
+function blade(x,h,lean,w,col,base){ const y=base; return '<path d="M'+x+' '+y+' Q'+(x+lean*0.4)+' '+(y-h*0.55)+' '+(x+lean)+' '+(y-h)+' Q'+(x+lean*0.4+w)+' '+(y-h*0.5)+' '+(x+w)+' '+y+'Z" fill="'+col+'" opacity=".9"/>'; }
+
+const DEMOS = [
+/*0 Papier & Swatch*/ () => {
+  const r1=['45','34','22','264','06'], r2=['81','63','70','47','43']; let s='';
+  [r1,r2].forEach((row,ri)=>row.forEach((n,i)=>{ const x=14+i*48, y=10+ri*44; s+='<rect x="'+x+'" y="'+y+'" width="40" height="24" rx="4" fill="'+C(n)+'" stroke="#999" stroke-width=".6"/>'+tx(x+20,y+33,n)+''; }));
+  return svg(s); },
+/*1 Fläche füllen*/ () => {
+  let s=''; for(let i=0;i<8;i++){ s+='<rect x="15" y="'+(14+i*8)+'" width="100" height="8" fill="'+C('47')+'" opacity="'+(i%2?0.95:0.7)+'"/>'; }
+  s+='<rect x="145" y="14" width="100" height="64" fill="'+C('47')+'" opacity=".9"/>';
+  s+='<polyline points="150,22 240,22 150,34 240,34 150,46 240,46 150,58 240,58 150,70 240,70" fill="none" stroke="#fff" stroke-width=".8" opacity=".5"/>';
+  return svg(s+tx(65,90,'Streifen: abgesetzt / angetrocknet')+tx(195,90,'gleichmäßig: nass in nass, ein Zug')); },
+/*2 Layering*/ () => {
+  let s='<g><rect x="20" y="16" width="70" height="50" fill="'+C('45')+'" style="mix-blend-mode:multiply"/><rect x="55" y="32" width="70" height="50" fill="'+C('60')+'" style="mix-blend-mode:multiply" opacity=".95"/></g>';
+  s+=tx(55,92,'45 + 60 überlappen: Mischfarbe');
+  [0.35,0.6,0.8].forEach((a,i)=>{ s+='<rect x="'+(160+i*30)+'" y="20" width="26" height="50" rx="3" fill="'+C('70')+'" opacity="'+a+'"/>'+tx(173+i*30,80,(i+1)+'×'); });
+  return svg(s+tx(203,92,'mehr Schichten = dunkler')); },
+/*3 Verlauf*/ () => svg('<rect x="20" y="18" width="220" height="46" rx="6" fill="url(#v3)"/>'+tx(40,76,'hell')+tx(130,76,'Übergang')+tx(220,76,'dunkel')+tx(130,92,'185 → 63 → 70 nass in nass verblendet'), lg('v3',[C('185'),C('63'),C('70')])),
+/*4 Flicken*/ () => {
+  const r=rnd(7); let s='<rect x="10" y="12" width="240" height="76" fill="#e9f5ec" opacity=".0"/>';
+  const cols=['47','242','43']; for(let i=0;i<70;i++){ const x=12+r()*232, h=20+r()*38, lean=(r()-0.5)*18; s+=blade(x,h,lean,3+r()*2,C(cols[Math.floor(r()*3)]),88); }
+  return svg(s+tx(130,98,'Striche starten mit Druck und laufen spitz aus')); },
+/*5 Punkte & Schraffur*/ () => {
+  const r=rnd(3); let s=''; for(let i=0;i<110;i++){ const x=14+r()*70, d=(x-14)/70; if(r()>0.25+d*0.6) s+='<circle cx="'+x.toFixed(1)+'" cy="'+(14+r()*60).toFixed(1)+'" r="'+(1+r()*1.2).toFixed(1)+'" fill="'+C('43')+'"/>'; }
+  s+='<clipPath id="c5a"><rect x="96" y="14" width="68" height="60"/></clipPath><g clip-path="url(#c5a)">'+hatch(96,14,68,60,5,C('64'),.8,false)+'</g>';
+  s+='<clipPath id="c5b"><rect x="178" y="14" width="68" height="60"/></clipPath><g clip-path="url(#c5b)">'+hatch(178,14,68,60,6,C('273'),.8,true)+'</g>';
+  return svg(s+tx(49,86,'Punkte (Stippling)')+tx(130,86,'Schraffur')+tx(212,86,'Kreuzschraffur')); },
+/*6 Ombré*/ () => {
+  let s='<rect x="15" y="10" width="230" height="72" rx="6" fill="url(#v6)"/>';
+  s+='<path d="M15 82 L15 68 Q60 52 100 66 Q140 78 180 62 Q215 52 245 66 L245 82Z" fill="'+C('43')+'" opacity=".9"/>';
+  return svg(s+tx(130,95,'Ombré-Himmel: 274 → 159 → 157 → 152'), lg('v6',[C('274'),C('159'),C('157'),C('152')],0,0,0,1)); },
+/*7 Papierweiß*/ () => {
+  let s='<rect x="15" y="10" width="230" height="74" rx="6" fill="url(#v7)"/>';
+  [[70,50,16],[88,44,20],[108,50,17],[85,56,16],[160,38,12],[174,34,15],[190,40,12],[172,44,12]].forEach(c=>{ s+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+c[2]+'" fill="'+PAPER+'"/>'; });
+  return svg(s+tx(130,95,'Wolken = Papier ausgespart, kein Marker nötig'), lg('v7',[C('64'),C('185')],0,0,0,1)); },
+/*8 Einfache Effekte*/ () => {
+  let s='', cs=['271','60','63','60','271'];
+  cs.forEach((n,i)=>{ s+='<rect x="'+(14+(i%2)*6)+'" y="'+(14+i*11)+'" width="'+(64-(i%2)*6)+'" height="7" rx="3" fill="'+C(n)+'"/>'; });
+  const r=rnd(11); const gc=['102','116','WG2','CG7']; for(let i=0;i<90;i++){ s+='<circle cx="'+(96+r()*66).toFixed(1)+'" cy="'+(14+r()*56).toFixed(1)+'" r="'+(1.2+r()*1.6).toFixed(1)+'" fill="'+C(gc[Math.floor(r()*4)])+'"/>'; }
+  s+='<rect x="206" y="48" width="8" height="26" fill="'+C('93')+'"/>'; const tc=['43','242','47']; for(let i=0;i<46;i++){ const a=r()*6.28, d=Math.sqrt(r())*24; s+='<circle cx="'+(210+Math.cos(a)*d).toFixed(1)+'" cy="'+(36+Math.sin(a)*d*0.85).toFixed(1)+'" r="'+(2.5+r()*2).toFixed(1)+'" fill="'+C(tc[Math.floor(r()*3)])+'" opacity=".9"/>'; }
+  return svg(s+tx(46,86,'Wasser')+tx(129,86,'Kies')+tx(210,86,'Baum')); },
+/*9 Drei-Ton*/ () => {
+  const s='<circle cx="80" cy="46" r="34" fill="url(#r9)"/><ellipse cx="68" cy="32" rx="8" ry="5" fill="#fff" opacity=".35"/>'
+    +'<path d="M128 22 l20 8 -4 -6 M148 30 l-6 5" stroke="#aaa" fill="none" stroke-width="1"/>'
+    +['137','07','264','245'].map((n,i)=>'<rect x="'+(160+i*22)+'" y="26" width="20" height="40" rx="3" fill="'+C(n)+'"/>').join('');
+  return svg(s+tx(80,92,'Licht oben links → Schatten rechts unten')+tx(205,78,'hell · mittel · dunkel · tiefst'),
+    '<radialGradient id="r9" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="'+C('137')+'"/><stop offset=".4" stop-color="'+C('07')+'"/><stop offset=".75" stop-color="'+C('264')+'"/><stop offset="1" stop-color="'+C('245')+'"/></radialGradient>'); },
+/*10 Glazing*/ () => {
+  const a=C('45'), b=mult(a,C('23')), c=mult(b,C('264')); let s='';
+  [[a,'1. Schicht: 45'],[b,'+ 23 darüber'],[c,'+ 264 darüber']].forEach((x,i)=>{ s+='<rect x="'+(18+i*80)+'" y="14" width="64" height="52" rx="6" fill="'+x[0]+'"/>'+tx(50+i*80,78,x[1]); });
+  s+='<path d="M84 40 l8 0 M88 36 l4 4 -4 4 M164 40 l8 0 M168 36 l4 4 -4 4" stroke="#999" stroke-width="1.5" fill="none"/>';
+  return svg(s+tx(130,94,'dünne, transparente Schichten bauen Tiefe auf')); },
+/*11 Underpainting*/ () => {
+  let s=''; [0,1,2].forEach(i=>{ const cx=50+i*80;
+    s+='<circle cx="'+cx+'" cy="48" r="26" fill="'+C('48')+'"/><rect x="'+(cx-1.5)+'" y="14" width="3" height="10" fill="'+C('93')+'"/>';
+    if(i>=1) s+='<circle cx="'+cx+'" cy="48" r="26" fill="url(#u'+i+')"/>';
+    if(i===2) s+='<ellipse cx="'+(cx-9)+'" cy="36" rx="5" ry="8" fill="#fff" opacity=".55" transform="rotate(-25 '+(cx-9)+' 36)"/>';
+  });
+  return svg(s+tx(50,88,'1 Grundton')+tx(130,88,'2 Lasur')+tx(210,88,'3 Schatten + Licht'),
+    '<linearGradient id="u1" x1="0" x2="1"><stop offset="0" stop-color="'+C('264')+'" stop-opacity="0"/><stop offset="1" stop-color="'+C('264')+'" stop-opacity=".75"/></linearGradient>'
+   +'<linearGradient id="u2" x1="0" x2="1"><stop offset="0" stop-color="'+C('264')+'" stop-opacity=".25"/><stop offset=".6" stop-color="'+C('264')+'" stop-opacity=".8"/><stop offset="1" stop-color="'+C('245')+'" stop-opacity=".95"/></linearGradient>'); },
+/*12 Blender / Lifting*/ () => svg(
+  '<rect x="15" y="10" width="230" height="68" rx="6" fill="'+C('192')+'"/><rect x="15" y="10" width="230" height="68" rx="6" fill="url(#g12)"/>'
+  +'<path d="M45 62 Q100 20 215 36" stroke="'+C('271')+'" stroke-width="7" fill="none" opacity=".55" stroke-linecap="round" filter="url(#b12)"/>'
+  +tx(130,92,'Blender löst Tinte an: Glühen, Streifen, Korrekturen'),
+  '<radialGradient id="g12" cx=".7" cy=".5" r=".6"><stop offset="0" stop-color="'+C('271')+'" stop-opacity=".6"/><stop offset="1" stop-color="'+C('271')+'" stop-opacity="0"/></radialGradient><filter id="b12"><feGaussianBlur stdDeviation="1.2"/></filter>'),
+/*13 Highlights*/ () => svg(
+  '<circle cx="90" cy="46" r="34" fill="url(#h13)"/><ellipse cx="76" cy="30" rx="7" ry="4.5" fill="#fff" transform="rotate(-30 76 30)"/>'
+  +'<circle cx="44" cy="18" r="5" fill="'+C('45')+'"/><g stroke="'+C('34')+'" stroke-width="1.2"><line x1="44" y1="9" x2="44" y2="6"/><line x1="53" y1="18" x2="56" y2="18"/><line x1="51" y1="25" x2="54" y2="28"/></g>'
+  +'<path d="M50 24 L68 36" stroke="#999" stroke-dasharray="2 2" fill="none"/>'
+  +'<circle cx="190" cy="46" r="34" fill="'+C('71')+'"/><ellipse cx="176" cy="30" rx="7" ry="4.5" fill="'+PAPER+'" stroke="#ddd" stroke-width=".4" transform="rotate(-30 176 30)"/>'
+  +tx(90,92,'mit Highlight (Lichtquelle oben links)')+tx(190,92,'ohne: wirkt flach'),
+  '<radialGradient id="h13" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="'+C('70')+'"/><stop offset="1" stop-color="'+C('192')+'"/></radialGradient>'),
+/*14 Mixed Media*/ () => {
+  const s='<circle cx="75" cy="44" r="32" fill="'+C('82')+'"/>'
+   +'<circle cx="185" cy="44" r="32" fill="'+C('82')+'"/><clipPath id="c14"><circle cx="185" cy="44" r="32"/></clipPath><g clip-path="url(#c14)">'+hatch(153,12,64,64,4,C('153'),.9,false)+hatch(153,12,64,64,9,C('274'),.6,true)+'</g>';
+  return svg(s+tx(75,90,'Marker flach')+tx(185,90,'+ Buntstift-Schraffur für Textur')); },
+/*15 Texturen Fell*/ () => {
+  const r=rnd(5); let s=''; const cols=['116','102','93','95'];
+  for(let i=0;i<260;i++){ const a=r()*6.283, d=Math.sqrt(r()); const cx=130, cy=46, rx=100, ry=32; const x=cx+Math.cos(a)*d*rx, y=cy+Math.sin(a)*d*ry; const L=7+r()*6; const dx=Math.cos(a)*L, dy=Math.sin(a)*L*0.6;
+    s+='<line x1="'+x.toFixed(1)+'" y1="'+y.toFixed(1)+'" x2="'+(x+dx).toFixed(1)+'" y2="'+(y+dy).toFixed(1)+'" stroke="'+C(cols[Math.floor(r()*4)])+'" stroke-width="1.5" stroke-linecap="round" opacity=".75"/>'; }
+  return svg(s+tx(130,94,'kurze Flicks in Wuchsrichtung, hell → dunkel geschichtet')); },
+/*16 Graustufen*/ () => {
+  let s=''; ['GG3','WG2','CG7','CG9'].forEach((n,i)=>{ s+='<rect x="'+(14+i*34)+'" y="14" width="30" height="40" rx="4" fill="'+C(n)+'"/>'+tx(29+i*34,64,n); });
+  s+='<ellipse cx="195" cy="72" rx="44" ry="8" fill="'+C('CG9')+'" opacity=".35"/>'
+   +'<path d="M158 70 Q150 40 176 24 Q200 12 224 28 Q244 46 232 70Z" fill="url(#g16)"/>'
+   +'<path d="M158 70 Q150 40 176 24 Q200 12 224 28 Q244 46 232 70Z" fill="'+C('157')+'" opacity=".2"/>';
+  return svg(s+tx(195,90,'Stein: Grau + Hauch Violett'), lg('g16',[C('GG3'),C('WG2'),C('CG7')],0,0,1,1)); },
+/*17 Bloom*/ () => svg(
+  '<g filter="url(#b17)"><circle cx="85" cy="46" r="22" fill="'+C('06')+'" opacity=".8"/><circle cx="118" cy="40" r="18" fill="'+C('81')+'" opacity=".7" style="mix-blend-mode:multiply"/><circle cx="150" cy="54" r="22" fill="'+C('60')+'" opacity=".75" style="mix-blend-mode:multiply"/><circle cx="188" cy="40" r="14" fill="'+C('45')+'" opacity=".8" style="mix-blend-mode:multiply"/></g>'
+  +tx(130,92,'weiche Ausblüh-Flecken, nass in nass mehrfarbig'),
+  '<filter id="b17"><feGaussianBlur stdDeviation="1.6"/></filter>'),
+/*18 Kontrast*/ () => {
+  function mt(x,d){ let s='<path d="M'+x+' 78 L'+(x+55)+' 16 L'+(x+110)+' 78Z" fill="'+C('116')+'"/>';
+    if(d){ s+='<path d="M'+(x+55)+' 16 L'+(x+110)+' 78 L'+(x+62)+' 78Z" fill="'+C('102')+'"/><path d="M'+(x+55)+' 16 L'+(x+40)+' 34 L'+(x+55)+' 30 L'+(x+68)+' 36Z" fill="'+C('109')+'" stroke="#ddd" stroke-width=".4"/><path d="M'+(x+84)+' 52 L'+(x+110)+' 78 L'+(x+74)+' 78Z" fill="'+C('93')+'" opacity=".85"/>'; }
+    return s; }
+  return svg(mt(12,false)+mt(138,true)+tx(67,92,'nur Mitteltöne: flach')+tx(193,92,'+ Schatten, Akzent, Weiß: Tiefe')); }
+];
+
+let tlvl = 'all';
+function chipTry(nums){
+  return '<div class="try">Übung mit deinen Markern: ' + nums.map(n => '<span class="tc"><i style="background:'+MK[n].hex+'"></i>'+n+'</span>').join(' → ') + '</div>';
+}
+function demoFor(t){ const i=TECH.indexOf(t); try{ return DEMOS[i]?DEMOS[i]():''; }catch(e){ return ''; } }
+function renderTech(){
+  $('tchips').innerHTML = [['all','Alle'],['a','Anfänger'],['f','Fortgeschrittene']].map(x => '<button class="chip'+(tlvl===x[0]?' on':'')+'" data-l="'+x[0]+'">'+x[1]+'</button>').join('');
+  const items = TECH.filter(t => tlvl==='all' || t.l===tlvl);
+  $('tech').innerHTML = items.map(t => '<details><summary><span>'+esc(t.t)+'<span class="lvl '+t.l+'">'+(t.l==='a'?'Anfänger':'Fortgeschritten')+'</span></span></summary><div class="body"><div class="ill">'+demoFor(t)+'<div class="cap">Schematisches Beispielbild, die Farben stammen aus deiner Liste.</div></div>'+t.b+(t.try?chipTry(t.try):'')+'</div></details>').join('');
+}
+$('tchips').addEventListener('click', e => { const b = e.target.closest('.chip'); if(!b) return; tlvl = b.dataset.l; renderTech(); });
+$('srcs').innerHTML = 'Quellen der Recherche: ' + SOURCES.map(s => '<a href="'+s[1]+'" target="_blank" rel="noopener">'+s[0]+'</a>').join(' · ') + '. Die Techniken sind aus Tutorial-Seiten und Kursen zusammengefasst und auf deine Marker bezogen.';
+
+/* ---------- Overlay-Labor ---------- */
+const allOpts = Object.values(MK).sort((a,b)=>a.n.localeCompare(b.n,undefined,{numeric:true})).map(k => '<option value="'+k.n+'">'+k.n+' – '+esc(k.name)+'</option>').join('');
+$('ovA').innerHTML = allOpts; $('ovB').innerHTML = allOpts;
+$('ovA').value = '45'; $('ovB').value = '60';
+function mult(h1,h2){ const a=hex2rgb(h1), b=hex2rgb(h2); return rgb2hex(a.map((v,i)=>v*b[i]/255)); }
+function textOn(h){ const [r,g,b]=hex2rgb(h); return (r*299+g*587+b*114)/1000 > 150 ? '#000' : '#fff'; }
+function renderOv(){
+  const a = MK[$('ovA').value], b = MK[$('ovB').value], c = mult(a.hex,b.hex);
+  [['boxA',a.hex,'Unten: '+a.n],['boxB',b.hex,'Darüber: '+b.n],['boxC',c,'Ergebnis (Simulation)']].forEach(x => {
+    const el = $(x[0]); el.style.background = x[1]; el.style.color = textOn(x[1]); el.textContent = x[2];
+  });
+}
+$('ovA').addEventListener('change', renderOv); $('ovB').addEventListener('change', renderOv);
+const IDEAS = [["45","60"],["34","271"],["48","63"],["06","81"],["264","45"],["137","152"],["32","23"],["271","153"],["59","45"]];
+$('ideas').innerHTML = IDEAS.map(p => '<button class="chip" data-a="'+p[0]+'" data-b="'+p[1]+'"><span class="dot" style="background:'+MK[p[0]].hex+'"></span>'+p[0]+' + <span class="dot" style="background:'+MK[p[1]].hex+'"></span>'+p[1]+'</button>').join('');
+$('ideas').addEventListener('click', e => { const b = e.target.closest('.chip'); if(!b) return; $('ovA').value = b.dataset.a; $('ovB').value = b.dataset.b; renderOv(); });
+(function(){
+  const rgb = hex2rgb(MK['70'].hex);
+  $('layerdemo').innerHTML = [1,2,3,4].map(k => {
+    const a = 1 - Math.pow(0.65, k);
+    return '<div style="background:rgba('+rgb.join(',')+','+a.toFixed(2)+');color:'+(a>0.5?'#fff':'#333')+';text-shadow:none">'+k+'×</div>';
+  }).join('');
+})();
+
+/* ---------- Start ---------- */
+renderChips(); renderSearch(); renderPal(); renderTech(); renderOv(); showTab('suche');
+</script>
+</body>
+</html>
