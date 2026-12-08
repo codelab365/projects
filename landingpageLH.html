@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEMO · Spieltreff Linz – Brett- und Kartenspiele</title>
+<meta name="description" content="DEMO-Entwurf: Ein neuer Treffpunkt für Brett- und Kartenspiele in Linz. Jetzt an der Umfrage teilnehmen.">
+<meta name="robots" content="noindex">
+<style>
+:root{
+  --bg:#f6f3ff; --paper:#ffffff; --ink:#1b1740; --muted:#5d5a7d; --line:#dfd9f3;
+  --teal:#5b3fd1; --teal-d:#3a2596; --teal-l:#ece8fb; --amber:#ffb81c; --amber-l:#fff0c7;
+  --coral:#ef476f; --coral-l:#fde3ea; --green:#14b88a; --radius:16px;
+  --shadow:0 8px 28px rgba(27,23,64,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:116px}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:17px}
+h1,h2,h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:800;line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(2.1rem,5.4vw,3.6rem)}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem)}
+h3{font-size:1.25rem}
+p{margin:0 0 1em}
+a{color:var(--teal-d)}
+img,svg{max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:.6em}
+.lead{font-size:1.15rem;color:var(--muted);max-width:60ch}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+
+/* DEMO banner + header */
+.demo-bar{position:sticky;top:0;z-index:60;background:var(--ink);color:#fff;font-size:.86rem;padding:7px 14px;text-align:center}
+.demo-bar b{background:var(--amber);color:#1b1740;border-radius:6px;padding:1px 8px;margin-right:8px;letter-spacing:.08em}
+header.site{position:sticky;top:34px;z-index:50;background:rgba(246,243,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+.brand{font-family:system-ui,sans-serif;font-weight:700;font-size:1.25rem;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px}
+.brand .dice{width:30px;height:30px}
+.brand small{font-family:system-ui,sans-serif;font-weight:600;font-size:.68rem;background:var(--coral);color:#fff;border-radius:6px;padding:2px 7px;letter-spacing:.08em}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav a{display:block;padding:8px 11px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:.95rem;font-weight:500}
+nav a:hover{background:var(--teal-l)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:1rem;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 24px;font-size:1rem;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--coral);color:#fff;box-shadow:0 6px 18px rgba(239,71,111,.35)}
+.btn-primary:hover{background:#d63a62}
+.btn-ghost{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.btn-teal{background:var(--teal);color:#fff}.btn-teal:hover{background:var(--teal-d)}
+.btn-sm{padding:8px 16px;font-size:.92rem}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+/* hero */
+.hero{padding:46px 0 30px;background:radial-gradient(1200px 500px at 85% -10%,#ddd2ff 0,transparent 60%),var(--bg)}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.92rem;font-weight:600}
+.pill.hot{background:var(--amber-l);border-color:#f0cf8f}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.figure{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);background:#fff}
+.figure svg{display:block;width:100%;height:auto}
+.badge-demo{position:absolute;top:12px;right:12px;background:var(--coral);color:#fff;font-weight:800;font-size:.72rem;letter-spacing:.14em;padding:4px 10px;border-radius:8px;z-index:3}
+.notice{background:var(--amber-l);border:1px solid #f0cf8f;border-radius:14px;padding:14px 18px;margin-top:26px;font-size:.96rem}
+
+/* cards */
+.grid{display:grid;gap:22px}
+.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 2px 10px rgba(27,23,64,.04);position:relative}
+.card.pad0{padding:0;overflow:hidden}
+.card .body{padding:20px 22px 24px}
+.feat{display:flex;gap:14px;align-items:flex-start}
+.feat .ic{flex:0 0 46px;height:46px;border-radius:14px;background:var(--teal-l);display:grid;place-items:center;font-size:1.4rem}
+.feat h3{font-size:1.05rem;margin:0 0 .2em;font-family:system-ui,sans-serif;font-weight:700}
+.feat p{margin:0;color:var(--muted);font-size:.95rem}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dark{background:var(--teal-d);color:#fff}
+.dark .eyebrow{color:var(--amber)}.dark .lead{color:#d9d0f8}
+
+/* price */
+.price{text-align:center;padding:30px 22px}
+.price .amount{font-family:system-ui,sans-serif;font-size:3rem;font-weight:700;color:var(--teal-d);line-height:1}
+.price .amount small{font-size:1rem;font-family:system-ui,sans-serif;color:var(--muted);font-weight:500}
+.price.best{border:2px solid var(--amber);background:var(--amber-l)}
+.price .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--amber);color:#1b1740;font-weight:800;font-size:.75rem;letter-spacing:.08em;border-radius:999px;padding:3px 12px;white-space:nowrap}
+.price ul{list-style:none;padding:0;margin:14px 0 0;text-align:left;color:var(--muted);font-size:.95rem}
+.price li{padding:5px 0 5px 26px;position:relative}
+.price li::before{content:"✓";position:absolute;left:2px;color:var(--green);font-weight:800}
+.calc{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+input[type=range]{width:100%;accent-color:var(--coral)}
+.hours{width:100%;border-collapse:collapse}
+.hours td{padding:8px 0;border-bottom:1px dashed var(--line)}
+.hours td:last-child{text-align:right;font-weight:700}
+
+/* demo box */
+.demo{position:relative;background:#fff;border:2px dashed #c9bfa9;border-radius:20px;padding:26px 24px 24px;margin-top:26px}
+.demo::before{content:"DEMO";position:absolute;top:-13px;left:22px;background:var(--coral);color:#fff;font-weight:800;font-size:.72rem;letter-spacing:.16em;padding:3px 12px;border-radius:8px}
+label{display:block;font-weight:600;font-size:.92rem;margin-bottom:5px}
+input,select,textarea{width:100%;font:inherit;padding:11px 13px;border:1.5px solid #cfc6b4;border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px rgba(91,63,209,.18)}
+.form-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.form-grid .span2{grid-column:span 2}.form-grid .span4{grid-column:1/-1}
+.checks{display:flex;flex-wrap:wrap;gap:10px}
+.checks label{display:flex;align-items:center;gap:8px;font-weight:500;margin:0;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.checks input{width:auto}
+.result{margin-top:18px;border-radius:14px;padding:16px 18px;background:var(--teal-l);border:1px solid #c0b2f2;display:none}
+.result.show{display:block;animation:pop .35s ease}
+.result.err{background:var(--coral-l);border-color:#f2b8a6}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.result h4{margin:0 0 4px;font-size:1.05rem}
+.result .mini{font-size:.86rem;color:var(--muted);margin:8px 0 0}
+
+/* floor plan */
+.plan{position:relative;aspect-ratio:16/10;background:
+  repeating-linear-gradient(90deg,rgba(0,0,0,.025) 0 2px,transparent 2px 34px),#ebe6fb;border:3px solid #c3b8ec;border-radius:16px;margin:6px 0 14px;overflow:hidden}
+.tbl{position:absolute;align-content:center;border:2px solid var(--teal);background:#fff;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:.82rem;cursor:pointer;color:var(--teal-d);line-height:1.1;padding:0;transition:transform .12s,background .12s}
+.tbl small{display:block;font-weight:500;color:var(--muted);font-size:.68rem}
+.tbl:hover:not(:disabled){transform:scale(1.04);background:var(--teal-l)}
+.tbl.sel{background:var(--teal);color:#fff;border-color:var(--teal-d)}.tbl.sel small{color:#d9d0f8}
+.tbl.res{background:#eee;border-color:#c9c9c9;color:#999;cursor:not-allowed}
+.tbl.walk{background:var(--amber-l);border:2px dashed #e0b45f;color:#8a6516;cursor:default}
+.tbl.small{opacity:.45;cursor:not-allowed}
+.zone{position:absolute;display:grid;place-items:center;text-align:center;background:#e9e1cf;border:1px solid #cdbf9f;border-radius:10px;font-size:.7rem;color:#6c5f45;font-weight:600;padding:2px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem;color:var(--muted);margin-bottom:14px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:2px solid var(--teal);background:#fff}
+.legend i.s{background:var(--teal)}.legend i.r{background:#eee;border-color:#c9c9c9}.legend i.w{background:var(--amber-l);border:2px dashed #e0b45f}
+
+/* occupancy */
+.occ{display:flex;align-items:center;gap:14px;margin:6px 0 0}
+.occ .bar{flex:1;height:14px;border-radius:999px;background:#eee;overflow:hidden}
+.occ .bar span{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .6s,background .3s}
+
+/* noise */
+.noise{display:flex;gap:18px;align-items:center}
+.lamp{background:#2a2652;border-radius:16px;padding:12px 10px;display:flex;flex-direction:column;gap:8px}
+.lamp i{width:26px;height:26px;border-radius:50%;opacity:.22;background:#888;transition:opacity .2s}
+.lamp i.on.g{background:#46d37c;opacity:1;box-shadow:0 0 14px #46d37c}
+.lamp i.on.y{background:#ffd34d;opacity:1;box-shadow:0 0 14px #ffd34d}
+.lamp i.on.r{background:#ff5d4d;opacity:1;box-shadow:0 0 14px #ff5d4d}
+
+/* calendar */
+.cal-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.cal-head h3{margin:0;min-width:11ch;text-align:center}
+.cal-nav{display:flex;align-items:center;gap:8px}
+.cal-nav button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:1.1rem;cursor:pointer}
+.cal-nav button:hover{background:var(--teal-l)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:.88rem;font-weight:600;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cal-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:22px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .dow{font-size:.75rem;font-weight:700;color:var(--muted);text-align:center;padding:4px 0;text-transform:uppercase;letter-spacing:.06em}
+.day{min-height:68px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px 5px;text-align:left;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:3px}
+.day:hover{border-color:var(--teal)}
+.day.out{opacity:.4}.day.sel{outline:3px solid var(--teal)}.day.today{background:var(--amber-l)}
+.day .n{font-size:.8rem;font-weight:700}
+.dots{display:flex;flex-wrap:wrap;gap:3px}
+.dot{width:9px;height:9px;border-radius:50%}
+.c-spiel{background:var(--teal)}.c-pre{background:var(--coral)}.c-turnier{background:#9b5de5}.c-familie{background:var(--amber)}.c-einsteiger{background:#1fa2e0}
+.ev{border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.ev.c-pre{border-left-color:var(--coral);background:#fff}.ev.c-turnier{border-left-color:#9b5de5}.ev.c-familie{border-left-color:var(--amber)}.ev.c-einsteiger{border-left-color:#1fa2e0}
+.ev .tag{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:2px 8px;color:#fff;margin-bottom:5px}
+.ev h4{margin:0 0 2px;font-size:1rem}
+.ev .meta{font-size:.86rem;color:var(--muted)}
+.ev .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
+.seats{font-size:.82rem;font-weight:600}
+
+/* koop */
+.koop-board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.ktable{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ktable h4{margin:0;font-size:.95rem}.ktable p{margin:0 0 8px;font-size:.82rem;color:var(--muted)}
+.ktable .pts{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ktable .pts b{font-size:1.5rem;font-family:system-ui,sans-serif}
+.ktable button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:1.05rem;cursor:pointer}
+.goal{position:relative;height:30px;background:#e8e2d4;border-radius:999px;overflow:hidden;margin:34px 0 8px}
+.goal span{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--amber));border-radius:999px;transition:width .5s}
+.marks{position:relative;height:22px;font-size:.78rem;font-weight:700;color:var(--muted)}
+.marks em{position:absolute;transform:translateX(-50%);font-style:normal;white-space:nowrap}.marks em.end{transform:translateX(-100%)}
+
+/* collection */
+.filters{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:12px;align-items:end}
+.coll{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:18px}
+.game{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:12px}
+.game .box{flex:0 0 46px;height:60px;border-radius:6px;display:grid;place-items:center;color:#fff;font-weight:800;font-family:system-ui,sans-serif;font-size:1.3rem;box-shadow:inset -4px 0 0 rgba(0,0,0,.18)}
+.game h4{margin:0 0 3px;font-size:1rem;font-family:system-ui,sans-serif}
+.game .st{font-size:.82rem;color:var(--muted)}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.tags span{font-size:.7rem;font-weight:700;background:var(--teal-l);color:var(--teal-d);border-radius:6px;padding:2px 7px}
+.tags span.k{background:#efe6ff;color:#5b34a3}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+mark{background:#ffe08a;border-radius:3px;padding:0 1px}
+.empty{padding:30px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:14px;grid-column:1/-1}
+
+/* survey */
+.survey{background:linear-gradient(135deg,#241470,#5b3fd1 62%,#b13fd1);color:#fff;border-radius:26px;padding:46px 34px;text-align:center;box-shadow:var(--shadow)}
+.survey h2{color:#fff}
+.q3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px auto;max-width:880px;text-align:left}
+.q3 div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:14px 16px;font-size:.96rem}
+.q3 b{display:block;color:var(--amber);font-size:.8rem;letter-spacing:.1em;margin-bottom:3px}
+.count{display:inline-block;background:var(--amber);color:#1b1740;font-weight:800;border-radius:999px;padding:6px 16px;margin-bottom:14px}
+.btn-lg{padding:17px 34px;font-size:1.15rem}
+
+/* newsletter + footer */
+.news{display:flex;flex-wrap:wrap;gap:12px;max-width:560px;margin:18px auto 0}
+.news input{flex:1 1 240px}
+footer{background:var(--ink);color:#d6d2f0;padding:44px 0 90px;font-size:.92rem}
+footer a{color:#fff}
+.imp{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 26px;max-width:820px}
+.imp h3{margin-top:1em;font-size:1.05rem;font-family:system-ui,sans-serif}
+.todo{background:#fff2b3;border-radius:4px;padding:0 4px}
+
+/* sticky mobile CTA */
+.mobile-cta{display:none;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:10px 14px;background:rgba(246,243,255,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+.mobile-cta .btn{width:100%}
+
+@media (max-width:900px){
+  body{font-size:16px}
+  .hero-grid,.g3,.g2,.g4,.calc,.cal-layout,.koop-board,.q3{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr 1fr}.form-grid .span2{grid-column:span 2}
+  .filters{grid-template-columns:1fr 1fr}.filters .search{grid-column:1/-1}
+  section{padding:46px 0}
+  .menu-btn{display:block}
+  nav ul{display:none;position:absolute;left:0;right:0;top:62px;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 20px;flex-direction:column}
+  nav ul.open{display:flex}
+  .mobile-cta{display:block}
+  .survey{padding:34px 18px}
+  .demo-bar{font-size:.78rem}
+  header.site{top:48px}
+  html{scroll-padding-top:130px}
+  .tbl{font-size:.7rem}.tbl small{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- Wiederverwendbare Figuren (SVG-Illustrationen) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="face"><circle style="fill:var(--skin)" r="17"/><circle cx="-6" cy="-1" r="1.9" fill="#27211c"/><circle cx="6" cy="-1" r="1.9" fill="#27211c"/><path d="M-6 6Q0 11.5 6 6" stroke="#27211c" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="-11" cy="4" r="3" fill="#ff8f7a" opacity=".35"/><circle cx="11" cy="4" r="3" fill="#ff8f7a" opacity=".35"/></g>
+    <g id="torso"><path style="fill:var(--shirt)" d="M-31 0C-31-36-22-51 0-51S31-36 31 0Z"/><rect style="fill:var(--skin)" x="-6" y="-59" width="12" height="12" rx="4"/></g>
+    <g id="pA"><use href="#torso"/><g transform="translate(0 -76)"><use href="#face"/><path style="fill:var(--hair)" d="M-18-3C-21-26 21-26 18-3C13-13-11-13-18-3Z"/></g></g>
+    <g id="pB"><g transform="translate(0 -76)"><path style="fill:var(--hair)" d="M-21 4C-27-28 27-28 21 4L24 36L-24 36Z"/></g><use href="#torso"/><g transform="translate(0 -76)"><use href="#face"/><path style="fill:var(--hair)" d="M-18-2C-22-26 22-26 18-2C8-13-8-13-18-2Z"/></g></g>
+    <g id="pC"><use href="#torso"/><g transform="translate(0 -76)"><circle cx="0" cy="-20" r="9" style="fill:var(--hair)"/><use href="#face"/><path style="fill:var(--hair)" d="M-18-3C-21-24 21-24 18-3C10-12-10-12-18-3Z"/></g></g>
+    <g id="pD"><use href="#torso"/><g transform="translate(0 -76)"><use href="#face"/><path style="fill:var(--hair)" d="M-18-6C-20-26 20-26 18-6Z"/><path style="fill:var(--hair)" d="M-4-10H24Q24-4 18-4H-4Z"/></g></g>
+    <g id="legs"><rect x="-22" y="0" width="17" height="64" rx="6" style="fill:var(--pants)"/><rect x="5" y="0" width="17" height="64" rx="6" style="fill:var(--pants)"/><rect x="-26" y="60" width="23" height="9" rx="4" fill="#2a2a2a"/><rect x="3" y="60" width="23" height="9" rx="4" fill="#2a2a2a"/></g>
+    <g id="die"><rect width="22" height="22" rx="5" fill="#fff" stroke="#1b1740" stroke-width="1.6"/><circle cx="6" cy="6" r="2" fill="#1b1740"/><circle cx="16" cy="16" r="2" fill="#1b1740"/><circle cx="11" cy="11" r="2" fill="#1b1740"/><circle cx="16" cy="6" r="2" fill="#1b1740"/><circle cx="6" cy="16" r="2" fill="#1b1740"/></g>
+  </defs>
+</svg>
+
+<div class="demo-bar" role="note"><b>DEMO</b>Pre-Release-Entwurf zur Veranschaulichung · Das Lokal gibt es noch nicht · Es werden keine echten Reservierungen oder Anmeldungen angenommen</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Spieltreff Linz – Startseite">
+      <svg class="dice" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="7" fill="#5b3fd1"/><circle cx="9" cy="9" r="2.4" fill="#fff"/><circle cx="21" cy="9" r="2.4" fill="#ffb81c"/><circle cx="15" cy="15" r="2.4" fill="#fff"/><circle cx="9" cy="21" r="2.4" fill="#ffb81c"/><circle cx="21" cy="21" r="2.4" fill="#fff"/></svg>
+      Spieltreff Linz <small>DEMO</small>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menü</button>
+    <nav aria-label="Hauptnavigation">
+      <ul id="menu">
+        <li><a href="#ort">Der Ort</a></li>
+        <li><a href="#preise">Preise</a></li>
+        <li><a href="#reservieren">Reservieren</a></li>
+        <li><a href="#kalender">Events</a></li>
+        <li><a href="#koop">Koop-Turnier</a></li>
+        <li><a href="#sammlung">Spiele</a></li>
+        <li><a data-survey class="btn btn-primary btn-sm" href="#umfrage">Zur Umfrage</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Neu in Linz · Idee &amp; Umfrage</span>
+      <h1>Ein Ort zum Spielen. Mitten in Linz.</h1>
+      <p class="lead">Brett- und Kartenspiele für jedes Alter: gemeinsam denken, lachen, neue Leute kennenlernen. Ohne Konsumzwang, alkoholfrei und mit netter Betreuung vor Ort.</p>
+      <div class="pills">
+        <span class="pill hot">Erster Besuch gratis</span>
+        <span class="pill">Tageskarte ca. 8 €</span>
+        <span class="pill">Monatskarte ca. 35 €</span>
+        <span class="pill">7 Tage die Woche geöffnet</span>
+      </div>
+      <div class="cta-row">
+        <a data-survey class="btn btn-primary btn-lg" href="#umfrage">Jetzt an der Umfrage teilnehmen</a>
+        <a class="btn btn-ghost" href="#ort">Demo ansehen ↓</a>
+      </div>
+      <p class="notice"><b>So geht es weiter:</b> Ihre Antworten in der Umfrage (3 Ja/Nein-Fragen, 2 Minuten) entscheiden, ob dieses Projekt gewagt wird. <span data-countdown></span></p>
+    </div>
+    <div class="figure">
+      <span class="badge-demo">DEMO</span>
+      <!-- Bild 1: Gemeinsam am Spieltisch -->
+      <svg viewBox="0 0 800 560" role="img" aria-label="Illustration: fünf Menschen unterschiedlichen Alters spielen gemeinsam an einem großen Tisch in einem hellen Raum">
+        <defs>
+          <linearGradient id="wall1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4dc"/><stop offset="1" stop-color="#ffe9c2"/></linearGradient>
+          <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a" stop-opacity=".75"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></linearGradient>
+        </defs>
+        <rect width="800" height="560" fill="url(#wall1)"/>
+        <!-- Akustikpaneele -->
+        <g opacity=".9"><rect x="150" y="70" width="40" height="110" rx="5" fill="#5b3fd1"/><rect x="196" y="70" width="40" height="110" rx="5" fill="#7a5cf0"/><rect x="242" y="70" width="40" height="110" rx="5" fill="#5b3fd1"/><rect x="288" y="70" width="40" height="110" rx="5" fill="#7a5cf0"/><rect x="334" y="70" width="40" height="110" rx="5" fill="#5b3fd1"/></g>
+        <!-- Fenster -->
+        <rect x="560" y="52" width="190" height="150" rx="10" fill="#bfe3f5" stroke="#fff" stroke-width="8"/>
+        <path d="M655 52V202M560 127H750" stroke="#fff" stroke-width="6"/>
+        <circle cx="700" cy="90" r="16" fill="#ffe08a"/>
+        <!-- Lärmampel -->
+        <rect x="42" y="120" width="52" height="124" rx="14" fill="#2a2652"/>
+        <circle cx="68" cy="146" r="12" fill="#46d37c"/><circle cx="68" cy="182" r="12" fill="#6b6b3b"/><circle cx="68" cy="218" r="12" fill="#5c3b3b"/>
+        <!-- Lampen -->
+        <g><path d="M250 0V70M520 0V70" stroke="#6d5a43" stroke-width="3"/>
+          <path d="M215 100L285 100L360 330L140 330Z" fill="url(#cone)" opacity=".55"/><path d="M485 100L555 100L630 330L410 330Z" fill="url(#cone)" opacity=".55"/>
+          <path d="M222 100Q250 60 278 100Z" fill="#ffb81c"/><path d="M492 100Q520 60 548 100Z" fill="#ffb81c"/></g>
+        <!-- Boden -->
+        <rect y="470" width="800" height="90" fill="#d9b98a"/><path d="M0 500H800M0 530H800" stroke="#c9a672" stroke-width="2"/>
+        <!-- Personen (hinter Tisch) -->
+        <use href="#pB" transform="translate(185 352) scale(1.3)" style="--shirt:#ef476f;--skin:#f3cfae;--hair:#4a2f22"/>
+        <use href="#pA" transform="translate(315 352) scale(1.3)" style="--shirt:#1fa2e0;--skin:#d9a77f;--hair:#1f1a17"/>
+        <use href="#pC" transform="translate(445 358) scale(1.02)" style="--shirt:#ffb81c;--skin:#f5d6b8;--hair:#a2622a"/>
+        <use href="#pD" transform="translate(575 352) scale(1.3)" style="--shirt:#14b88a;--skin:#8c5a3a;--hair:#17120f"/>
+        <use href="#pB" transform="translate(705 352) scale(1.3)" style="--shirt:#9b5de5;--skin:#f1c9a5;--hair:#c9c9c9"/>
+        <!-- Tisch -->
+        <path d="M110 352H710L760 420H60Z" fill="#c68a4e"/><path d="M60 420H760V446H60Z" fill="#a8703a"/>
+        <rect x="90" y="446" width="22" height="70" fill="#8d5b2c"/><rect x="708" y="446" width="22" height="70" fill="#8d5b2c"/>
+        <!-- Spielbrett -->
+        <path d="M250 366H560L598 408H212Z" fill="#fff4dc" stroke="#7a5b33" stroke-width="3"/>
+        <g opacity=".9"><path d="M262 378H548L580 400H230Z" fill="#cfe6e3"/><circle cx="330" cy="392" r="7" fill="#ef476f"/><circle cx="372" cy="384" r="7" fill="#1fa2e0"/><circle cx="432" cy="396" r="7" fill="#ffb81c"/><circle cx="486" cy="386" r="7" fill="#14b88a"/><circle cx="520" cy="398" r="7" fill="#9b5de5"/></g>
+        <use href="#die" transform="translate(150 380) rotate(-12)"/><use href="#die" transform="translate(640 384) rotate(14)"/>
+        <rect x="116" y="392" width="38" height="26" rx="3" fill="#fff" stroke="#c9a672" transform="rotate(-8 130 400)"/><rect x="684" y="388" width="34" height="24" rx="3" fill="#fff" stroke="#c9a672" transform="rotate(10 700 400)"/>
+        <!-- Sprechblase -->
+        <g transform="translate(430 150)"><rect width="170" height="52" rx="16" fill="#fff" stroke="#1b1740" stroke-width="2"/><path d="M40 52L28 78L66 52Z" fill="#fff" stroke="#1b1740" stroke-width="2"/><rect x="38" y="50" width="28" height="4" fill="#fff"/><text x="85" y="32" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" font-weight="700" fill="#1b1740">Noch eine Runde?</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- DER ORT -->
+<section id="ort" class="alt">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">Der Ort</span>
+    <h2>So könnte es bei uns aussehen</h2>
+    <p class="lead">Ein heller, ruhiger Raum, in dem die Menschen im Mittelpunkt stehen. Kein Lärm, kein Druck, kein Konsumzwang.</p></div>
+
+    <div class="grid g3" style="margin-top:34px">
+      <div class="card pad0"><span class="badge-demo">DEMO</span>
+        <!-- Bild 2: Familie -->
+        <svg viewBox="0 0 600 400" role="img" aria-label="Illustration: Eltern und zwei Kinder spielen gemeinsam ein Brettspiel" style="display:block;width:100%;height:auto">
+          <rect width="600" height="400" fill="#ece8fb"/>
+          <circle cx="510" cy="70" r="42" fill="#fff4cf"/><rect x="40" y="40" width="120" height="90" rx="8" fill="#fff" stroke="#cfc4f5" stroke-width="5"/><path d="M100 40V130M40 85H160" stroke="#cfc4f5" stroke-width="4"/>
+          <rect y="320" width="600" height="80" fill="#d9b98a"/>
+          <use href="#pA" transform="translate(140 258)" style="--shirt:#5b3fd1;--skin:#f3cfae;--hair:#3b2a20"/>
+          <use href="#pB" transform="translate(255 258)" style="--shirt:#ef476f;--skin:#d9a77f;--hair:#2a1d16"/>
+          <use href="#pC" transform="translate(360 276) scale(.74)" style="--shirt:#ffb81c;--skin:#f5d6b8;--hair:#a2622a"/>
+          <use href="#pD" transform="translate(445 280) scale(.68)" style="--shirt:#9b5de5;--skin:#f1c9a5;--hair:#4a2f22"/>
+          <path d="M70 258H530L560 310H40Z" fill="#c68a4e"/><rect x="40" y="310" width="520" height="18" fill="#a8703a"/>
+          <path d="M190 268H410L432 296H168Z" fill="#fff4dc" stroke="#7a5b33" stroke-width="2.5"/>
+          <circle cx="240" cy="282" r="6" fill="#ef476f"/><circle cx="290" cy="276" r="6" fill="#1fa2e0"/><circle cx="340" cy="286" r="6" fill="#14b88a"/><circle cx="385" cy="279" r="6" fill="#ffb81c"/>
+          <g transform="translate(250 60)"><rect width="190" height="50" rx="15" fill="#fff" stroke="#1b1740" stroke-width="2"/><path d="M150 50L162 76L124 50Z" fill="#fff" stroke="#1b1740" stroke-width="2"/><rect x="126" y="48" width="34" height="4" fill="#fff"/><text x="95" y="31" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="700">Ich bin dran!</text></g>
+        </svg>
+        <div class="body"><h3>Für Familien</h3><p>Kinder und Eltern spielen gemeinsam, statt nebeneinander auf Bildschirme zu schauen. Eine Betreuungsperson erklärt neue Spiele und achtet auf ein respektvolles Miteinander.</p></div>
+      </div>
+      <div class="card pad0"><span class="badge-demo">DEMO</span>
+        <!-- Bild 3: Freunde mit Karten -->
+        <svg viewBox="0 0 600 400" role="img" aria-label="Illustration: drei Freundinnen und Freunde spielen Karten" style="display:block;width:100%;height:auto">
+          <rect width="600" height="400" fill="#fff0c7"/>
+          <path d="M300 0V90" stroke="#6d5a43" stroke-width="3"/><path d="M270 90Q300 52 330 90Z" fill="#ffb81c"/><path d="M262 92L338 92L420 270H180Z" fill="#ffe08a" opacity=".4"/>
+          <rect y="322" width="600" height="78" fill="#d9b98a"/>
+          <rect x="460" y="230" width="70" height="92" rx="12" fill="#5b3fd1"/><rect x="474" y="244" width="42" height="12" rx="6" fill="#7a5cf0"/>
+          <use href="#pD" transform="translate(150 266)" style="--shirt:#1fa2e0;--skin:#8c5a3a;--hair:#17120f"/>
+          <use href="#pB" transform="translate(300 262)" style="--shirt:#ef476f;--skin:#f3cfae;--hair:#7a3b1f"/>
+          <use href="#pA" transform="translate(450 266)" style="--shirt:#9b5de5;--skin:#d9a77f;--hair:#1f1a17"/>
+          <path d="M70 266H530L560 318H40Z" fill="#c68a4e"/><rect x="40" y="318" width="520" height="16" fill="#a8703a"/>
+          <g transform="translate(262 276)"><rect x="-4" y="6" width="34" height="46" rx="4" fill="#fff" stroke="#1b1740" transform="rotate(-18 13 29)"/><rect x="12" y="2" width="34" height="46" rx="4" fill="#fff" stroke="#1b1740" transform="rotate(-4 29 25)"/><rect x="28" y="2" width="34" height="46" rx="4" fill="#fff" stroke="#1b1740" transform="rotate(10 45 25)"/><rect x="44" y="6" width="34" height="46" rx="4" fill="#fff" stroke="#1b1740" transform="rotate(24 61 29)"/>
+            <text x="22" y="30" font-size="16" font-weight="700" fill="#ef476f" font-family="system-ui,sans-serif">♥</text><text x="56" y="28" font-size="16" font-weight="700" fill="#1b1740" font-family="system-ui,sans-serif">♠</text></g>
+          <g transform="translate(60 60)"><rect width="170" height="50" rx="15" fill="#fff" stroke="#1b1740" stroke-width="2"/><path d="M40 50L30 76L70 50Z" fill="#fff" stroke="#1b1740" stroke-width="2"/><rect x="34" y="48" width="34" height="4" fill="#fff"/><text x="85" y="31" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="700">Wer hat die Eins?</text></g>
+        </svg>
+        <div class="body"><h3>Für Freundinnen und Freunde</h3><p>Ein fixer Treffpunkt für spontane Runden. Tische sind flexibel kombinierbar, die Beleuchtung passt auch zu Spielen mit kleinem Material.</p></div>
+      </div>
+      <div class="card pad0"><span class="badge-demo">DEMO</span>
+        <!-- Bild 4: Kooperatives Turnier -->
+        <svg viewBox="0 0 600 400" role="img" aria-label="Illustration: mehrere Tische spielen gemeinsam ein kooperatives Turnier, eine große Anzeigetafel zeigt den gemeinsamen Fortschritt" style="display:block;width:100%;height:auto">
+          <rect width="600" height="400" fill="#efe6ff"/>
+          <rect x="130" y="24" width="340" height="86" rx="12" fill="#2a2652"/>
+          <text x="300" y="52" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" font-weight="700" fill="#fff">Gemeinsam gewinnen</text>
+          <rect x="156" y="68" width="288" height="16" rx="8" fill="#455560"/><rect x="156" y="68" width="190" height="16" rx="8" fill="#ffb81c"/>
+          <text x="300" y="102" text-anchor="middle" font-size="12" fill="#d6d2f0" font-family="system-ui">66 von 100 Punkten</text>
+          <rect y="330" width="600" height="70" fill="#d9b98a"/>
+          <g id="kt"><path d="M40 250H190L200 288H30Z" fill="#c68a4e"/><rect x="30" y="288" width="170" height="10" fill="#a8703a"/>
+            <use href="#pA" transform="translate(65 250) scale(.62)" style="--shirt:#ef476f;--skin:#f3cfae;--hair:#4a2f22"/><use href="#pB" transform="translate(115 250) scale(.62)" style="--shirt:#1fa2e0;--skin:#d9a77f;--hair:#1f1a17"/><use href="#pC" transform="translate(165 252) scale(.58)" style="--shirt:#14b88a;--skin:#f5d6b8;--hair:#a2622a"/></g>
+          <g transform="translate(210 0)"><path d="M40 250H190L200 288H30Z" fill="#c68a4e"/><rect x="30" y="288" width="170" height="10" fill="#a8703a"/>
+            <use href="#pD" transform="translate(65 250) scale(.62)" style="--shirt:#ffb81c;--skin:#8c5a3a;--hair:#17120f"/><use href="#pB" transform="translate(115 250) scale(.62)" style="--shirt:#9b5de5;--skin:#f1c9a5;--hair:#c9c9c9"/><use href="#pA" transform="translate(165 252) scale(.58)" style="--shirt:#5b3fd1;--skin:#f3cfae;--hair:#3b2a20"/></g>
+          <g transform="translate(400 0)"><path d="M40 250H160L168 288H32Z" fill="#c68a4e"/><rect x="32" y="288" width="136" height="10" fill="#a8703a"/>
+            <use href="#pC" transform="translate(70 250) scale(.62)" style="--shirt:#ef476f;--skin:#d9a77f;--hair:#2a1d16"/><use href="#pA" transform="translate(125 250) scale(.62)" style="--shirt:#1fa2e0;--skin:#f3cfae;--hair:#7a3b1f"/></g>
+          <g fill="#fff" stroke="#1b1740" stroke-width="1.5"><rect x="110" y="258" width="44" height="22" rx="3" transform="skewX(-12)"/><rect x="323" y="258" width="44" height="22" rx="3"/><rect x="478" y="260" width="40" height="20" rx="3"/></g>
+        </svg>
+        <div class="body"><h3>Gemeinsam statt gegeneinander</h3><p>Beim kooperativen Turnier spielen alle Tische gegen das Spiel und sammeln Punkte für ein gemeinsames Ziel. Gewonnen wird zusammen.</p></div>
+      </div>
+    </div>
+
+    <h3 style="margin:56px 0 20px;text-align:center">Was Sie erwartet</h3>
+    <div class="grid g3">
+      <div class="feat"><div class="ic">💡</div><div><h3>Neutrale, helle Räume</h3><p>Das Spielen steht im Mittelpunkt, nicht die Dekoration. Gute Tischbeleuchtung auch für kleine Spielsteine.</p></div></div>
+      <div class="feat"><div class="ic">🪑</div><div><h3>Flexible Tische und Stühle</h3><p>Leichte, kombinierbare Tische für 2 bis 8 Personen und bequeme Sitzgelegenheiten.</p></div></div>
+      <div class="feat"><div class="ic">🔇</div><div><h3>Angenehme Akustik</h3><p>Akustikplatten dämpfen den Raum, eine freundliche Lärmampel erinnert sanft an die Lautstärke.</p></div></div>
+      <div class="feat"><div class="ic">🧩</div><div><h3>Boden, auf dem nichts verloren geht</h3><p>Heruntergefallene Spielteile lassen sich leicht wiederfinden.</p></div></div>
+      <div class="feat"><div class="ic">🥤</div><div><h3>Kein Konsumzwang</h3><p>Eigene Speisen und Getränke sind erlaubt, Essen darf bestellt werden. Dazu ein Snack- und Getränkeautomat.</p></div></div>
+      <div class="feat"><div class="ic">🌱</div><div><h3>Alkoholfrei und familienfreundlich</h3><p>Ein respektvoller Treffpunkt für alle Altersgruppen.</p></div></div>
+      <div class="feat"><div class="ic">🙋</div><div><h3>Persönliche Betreuung</h3><p>Immer eine verantwortliche Person vor Ort: erklärt Spiele und hilft bei Fragen.</p></div></div>
+      <div class="feat"><div class="ic">♿</div><div><h3>Barrierefrei und gut erreichbar</h3><p>Öffis in der Nähe, kostenlose Parkplätze werden bei der Standortwahl angestrebt.</p></div></div>
+      <div class="feat"><div class="ic">🌡️</div><div><h3>Klima und Heizung</h3><p>Angenehme Temperaturen zu jeder Jahreszeit, regelmäßig gelüftet und sauber.</p></div></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:36px">
+      <div class="card"><h3>Lärmampel zum Ausprobieren</h3>
+        <p class="st" style="color:var(--muted);margin-bottom:14px">Ein dezentes Licht erinnert freundlich daran, etwas leiser zu sprechen.</p>
+        <div class="noise"><div class="lamp" aria-hidden="true"><i class="g on" id="lg"></i><i class="y" id="ly"></i><i class="r" id="lr"></i></div>
+          <div style="flex:1"><label for="vol">Lautstärke im Raum</label><input type="range" id="vol" min="30" max="90" value="45"><p id="volTxt" style="margin:8px 0 0;font-weight:600">45 dB: ruhig, alles bestens</p></div></div>
+      </div>
+      <div class="card"><h3>Auslastung live <span class="pill" style="font-size:.7rem;padding:2px 8px;background:var(--coral-l)">DEMO-Werte</span></h3>
+        <p style="color:var(--muted);margin-bottom:6px">Auf der Online-Plattform sehen Mitglieder, wie voll es gerade ist. Hier eine Simulation.</p>
+        <div class="occ"><div class="bar" aria-hidden="true"><span id="occBar" style="width:0"></span></div><b id="occNum">–</b></div>
+        <p id="occTxt" style="margin:8px 0 0;color:var(--muted);font-size:.95rem"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PREISE -->
+<section id="preise">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">Eintritt</span><h2>Einfach und fair</h2>
+    <p class="lead">Eine Mitgliedschaft ist nicht verpflichtend. Auch Gelegenheitsbesucher sind herzlich willkommen. <b>Alle Preise sind vorläufig</b> und dienen der Umfrage, um Interesse und Zahlungsbereitschaft zu ermitteln.</p></div>
+    <div class="grid g3" style="margin-top:38px">
+      <div class="card price"><h3>Schnuppern</h3><div class="amount">0 €<small></small></div><p style="color:var(--muted)">Erster Besuch</p>
+        <ul><li>Kostenlos kennenlernen</li><li>Spiele ausprobieren</li><li>Mit Betreuung</li></ul></div>
+      <div class="card price"><h3>Tageskarte</h3><div class="amount">ca. 8 €<small> / Besuch</small></div><p style="color:var(--muted)">Für spontane Besuche</p>
+        <ul><li>Ganze Öffnungszeit</li><li>Alle Spiele der Sammlung</li><li>Keine Bindung</li></ul></div>
+      <div class="card price best"><span class="tag">FÜR REGELMÄSSIGES SPIELEN</span><h3>Monatsmitgliedschaft</h3><div class="amount">ca. 35 €<small> / Monat</small></div><p style="color:var(--muted)">Unbegrenzte Besuche</p>
+        <ul><li>Alle Öffnungszeiten</li><li>Online-Plattform: Mitspieler finden</li><li>Reservierung eines Teils der Tische</li></ul></div>
+    </div>
+    <div class="card calc">
+      <div><h3 style="margin-bottom:.3em">Was lohnt sich für mich?</h3><p style="color:var(--muted);margin:0">Wie oft würden Sie im Monat vorbeikommen?</p></div>
+      <div><input type="range" id="visits" min="1" max="20" value="3" aria-label="Besuche pro Monat"><p id="visitsTxt" style="margin:8px 0 0;font-weight:700"></p></div>
+    </div>
+    <div class="grid g2" style="margin-top:22px">
+      <div class="card"><h3>Öffnungszeiten (geplant)</h3>
+        <table class="hours"><tr><td>Sonntag bis Donnerstag</td><td>16:00–00:00 Uhr</td></tr><tr><td>Freitag und Samstag</td><td>16:00–01:00 Uhr</td></tr></table>
+        <p style="margin:12px 0 0;color:var(--muted);font-size:.95rem">An sieben Tagen in der Woche: spontan vorbeikommen oder fix verabreden.</p></div>
+      <div class="card"><h3>Sie entscheiden mit</h3><p style="color:var(--muted)">Ob dieses Projekt entsteht, hängt davon ab, wie viele Menschen Interesse haben. Drei Ja/Nein-Fragen, zwei Minuten.</p><a data-survey class="btn btn-primary" href="#umfrage">Zur Umfrage</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVIEREN -->
+<section id="reservieren" class="alt">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">Demo Tischreservierung</span><h2>Ihren Tisch online reservieren</h2>
+    <p class="lead">Ein Teil der Tische ist reservierbar, die übrigen bleiben bewusst frei für spontane Besuche und Spieltreffen.</p></div>
+    <form class="demo" id="resForm" novalidate>
+      <div class="form-grid">
+        <div><label for="rDate">Datum</label><input type="date" id="rDate" required></div>
+        <div><label for="rTime">Uhrzeit</label><select id="rTime" required></select></div>
+        <div><label for="rDur">Dauer</label><select id="rDur"><option value="2">2 Stunden</option><option value="3" selected>3 Stunden</option><option value="4">4 Stunden</option></select></div>
+        <div><label for="rPers">Personen</label><select id="rPers"></select></div>
+      </div>
+      <p style="margin:18px 0 8px;font-weight:600">Tisch wählen <span id="rSel" style="color:var(--teal);font-weight:700"></span></p>
+      <div class="legend"><span><i></i>frei</span><span><i class="s"></i>gewählt</span><span><i class="r"></i>belegt / zu klein</span><span><i class="w"></i>ohne Reservierung (spontan)</span></div>
+      <div class="plan" id="plan" role="group" aria-label="Raumplan mit Tischen"></div>
+      <div class="form-grid">
+        <div class="span2"><label for="rName">Name</label><input id="rName" autocomplete="off" placeholder="z. B. Familie Muster" required></div>
+        <div class="span2"><label for="rMail">E-Mail (für die Bestätigung)</label><input id="rMail" type="email" autocomplete="off" placeholder="name@beispiel.at"></div>
+        <div class="span4"><button class="btn btn-teal" type="submit">Reservierung absenden (Demo)</button></div>
+      </div>
+      <div class="result" id="resOut" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<!-- FEIER -->
+<section id="feier">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">Demo Feier-Anfrage</span><h2>Geburtstag, Vereinsabend oder Teamevent?</h2>
+    <p class="lead">Feiern Sie bei uns: mit eigenen Speisen und Getränken, Spielbetreuung und Platz für die ganze Gruppe.</p></div>
+    <form class="demo" id="partyForm" novalidate>
+      <div class="form-grid">
+        <div><label for="pType">Anlass</label><select id="pType"><option>Kindergeburtstag</option><option>Geburtstag (Erwachsene)</option><option>Vereinsabend</option><option>Firmen- oder Teamevent</option><option>Schulklasse / Gruppe</option><option>Sonstiges</option></select></div>
+        <div><label for="pDate">Wunschtermin</label><input type="date" id="pDate" required></div>
+        <div><label for="pPers">Personen (ca.)</label><input type="number" id="pPers" min="4" max="48" value="10" required></div>
+        <div><label for="pAge">Alter / Zielgruppe</label><input id="pAge" placeholder="z. B. 8 bis 10 Jahre"></div>
+        <div class="span4"><label>Das wünschen wir uns</label><div class="checks">
+          <label><input type="checkbox" value="Spielbetreuung"> Spielbetreuung</label>
+          <label><input type="checkbox" value="Spiele-Auswahl vorab"> Spiele-Auswahl vorab</label>
+          <label><input type="checkbox" value="Mini-Turnier"> Mini-Turnier</label>
+          <label><input type="checkbox" value="Essen mitbringen"> Essen mitbringen</label>
+          <label><input type="checkbox" value="Essen bestellen"> Essen bestellen</label>
+          <label><input type="checkbox" value="Eigener Bereich"> Eigener Bereich</label></div></div>
+        <div class="span2"><label for="pName">Name</label><input id="pName" required autocomplete="off"></div>
+        <div class="span2"><label for="pMail">E-Mail</label><input id="pMail" type="email" required autocomplete="off"></div>
+        <div class="span4"><label for="pMsg">Nachricht (optional)</label><textarea id="pMsg" placeholder="Besonderheiten, Lieblingsspiele, Barrierefreiheit …"></textarea></div>
+        <div class="span4"><button class="btn btn-teal" type="submit">Anfrage senden (Demo)</button></div>
+      </div>
+      <div class="result" id="partyOut" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<!-- KALENDER -->
+<section id="kalender" class="alt">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">Demo Eventkalender · Pre-Release</span><h2>Was ist bei uns los?</h2>
+    <p class="lead">Spieleabende, Einsteigerrunden, Familiennachmittage, kooperative Turniere und Pre-Release-Turniere für Kartenspiele. Beispieltermine zur Veranschaulichung.</p></div>
+    <div class="demo">
+      <div class="cal-head">
+        <div class="cal-nav"><button id="calPrev" aria-label="Vorheriger Monat">‹</button><h3 id="calTitle" aria-live="polite"></h3><button id="calNext" aria-label="Nächster Monat">›</button></div>
+        <div class="chips" id="calFilter" role="group" aria-label="Nach Art filtern"></div>
+      </div>
+      <div class="cal-layout">
+        <div><div class="cal" id="cal"></div>
+          <p style="font-size:.82rem;color:var(--muted);margin:12px 0 0">Tipp: Auf einen Tag klicken, um Details zu sehen.</p></div>
+        <div><h4 id="dayTitle" style="margin:0 0 12px;font-size:1.05rem"></h4><div id="dayList"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KOOP -->
+<section id="koop" class="dark">
+  <div class="wrap">
+    <div class="grid g2" style="align-items:center;gap:40px">
+      <div><span class="eyebrow">Kooperatives Turnier</span><h2>Alle gegen das Spiel. Gewonnen wird gemeinsam.</h2>
+        <p class="lead">Mehrere Tische spielen gleichzeitig ein kooperatives Spiel. Jeder Tisch sammelt Punkte für ein gemeinsames Ziel auf der großen Anzeigetafel. Niemand verliert allein, alle feiern zusammen.</p>
+        <ul style="padding-left:1.2em;color:#d9d0f8"><li>Für Gruppen von 2 bis 5 Personen, Anfänger willkommen</li><li>Spiele wie Pandemie, Hanabi oder The Crew, mit Einführung durch die Betreuung</li><li>Gemeinsame Meilensteine: Bronze, Silber und Gold</li></ul>
+        <a class="btn btn-primary" href="#kalender">Termine ansehen</a></div>
+      <div class="card" style="color:var(--ink)"><span class="badge-demo" style="top:-12px;right:auto;left:22px">DEMO</span>
+        <h3 style="margin-top:8px">Probieren Sie die Anzeigetafel aus</h3>
+        <p style="color:var(--muted);margin-bottom:0">Punkte pro Tisch eintragen und den gemeinsamen Fortschritt beobachten.</p>
+        <div class="goal"><span id="goalBar" style="width:0"></span></div>
+        <div class="marks" aria-hidden="true"><em style="left:33.3%">Bronze 40</em><em style="left:66.6%">Silber 80</em><em class="end" style="left:100%">Gold 120</em></div>
+        <p id="goalTxt" style="font-weight:700;margin:6px 0 10px"></p>
+        <div class="koop-board" id="koopBoard" style="margin:8px 0 14px"></div>
+        <button class="btn btn-ghost btn-sm" id="koopSim" type="button">Runde simulieren</button>
+        <button class="btn btn-ghost btn-sm" id="koopReset" type="button" style="border-color:var(--line);color:var(--muted)">Zurücksetzen</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAMMLUNG -->
+<section id="sammlung">
+  <div class="wrap">
+    <div class="grid g2" style="align-items:center;gap:36px;margin-bottom:26px">
+      <div><span class="eyebrow">Demo Spielesammlung</span><h2>Unsere Spielesammlung</h2>
+        <p class="lead">Suchen Sie nach Titel, Spielerzahl, Dauer oder Art. Das hier ist eine Beispielauswahl, die echte Liste folgt mit der Eröffnung.</p></div>
+      <div class="figure"><span class="badge-demo">DEMO</span>
+        <!-- Bild 5: Spielregal -->
+        <svg viewBox="0 0 600 360" role="img" aria-label="Illustration: eine Frau wählt ein Spiel aus einem vollen Spieleregal" style="display:block;width:100%;height:auto">
+          <rect width="600" height="360" fill="#f6efe2"/>
+          <rect x="30" y="26" width="360" height="300" rx="10" fill="#a8703a"/><rect x="42" y="38" width="336" height="276" fill="#7d5126"/>
+          <g id="shelf"></g>
+          <rect y="320" width="600" height="40" fill="#d9b98a"/>
+          <g transform="translate(480 250)"><use href="#legs" style="--pants:#2a2652"/><use href="#pB" style="--shirt:#ef476f;--skin:#f3cfae;--hair:#4a2f22"/>
+            <path d="M-26 -42C-60 -58 -86 -78 -102 -104" stroke="#ef476f" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="-103" cy="-108" r="9" fill="#f3cfae"/></g>
+          <g transform="translate(300 126) rotate(-8)"><rect width="42" height="56" rx="4" fill="#1fa2e0" stroke="#1b1740" stroke-width="2"/><rect x="5" y="6" width="32" height="20" rx="3" fill="#ffe08a"/></g>
+          <g transform="translate(404 40)"><rect width="150" height="44" rx="14" fill="#fff" stroke="#1b1740" stroke-width="2"/><text x="75" y="27" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700">Das probieren wir!</text></g>
+        </svg>
+      </div>
+    </div>
+    <div class="demo">
+      <div class="presets" id="presets"></div>
+      <div class="filters">
+        <div class="search"><label for="gSearch">Spiel suchen</label><input id="gSearch" type="search" placeholder="z. B. Azul, Karten, kooperativ …" autocomplete="off"></div>
+        <div><label for="gPlayers">Wir sind</label><select id="gPlayers"><option value="">egal</option></select></div>
+        <div><label for="gTime">Zeit</label><select id="gTime"><option value="">egal</option><option value="30">bis 30 Min.</option><option value="60">bis 60 Min.</option><option value="120">bis 2 Std.</option></select></div>
+        <div><label for="gCat">Art</label><select id="gCat"><option value="">alle</option></select></div>
+        <div><label for="gSort">Sortieren</label><select id="gSort"><option value="az">A–Z</option><option value="time">Kürzeste zuerst</option><option value="new">Einsteigerfreundlich</option></select></div>
+      </div>
+      <p id="gCount" style="margin:16px 0 0;color:var(--muted);font-size:.92rem" aria-live="polite"></p>
+      <div class="coll" id="coll"></div>
+    </div>
+  </div>
+</section>
+
+<!-- UMFRAGE -->
+<section id="umfrage" style="padding-top:20px">
+  <div class="wrap">
+    <div class="survey">
+      <span class="count" data-countdown-pill>Umfrage bis 15. Jänner</span>
+      <h2>Wäre das etwas für Sie oder Ihre Kinder?</h2>
+      <p style="max-width:60ch;margin:0 auto;color:#d9d0f8;font-size:1.1rem">Sagen Sie uns Ihre Meinung. Jede einzelne Antwort hilft, einzuschätzen, ob dieses Projekt für Linz Wirklichkeit werden soll.</p>
+      <div class="q3">
+        <div><b>FRAGE 1</b>Hätten Sie oder Ihre Kinder Interesse an einem solchen Freizeitangebot in Linz?</div>
+        <div><b>FRAGE 2</b>Könnten Sie sich eine Tageskarte für ca. 8 € vorstellen?</div>
+        <div><b>FRAGE 3</b>Könnten Sie sich eine Monatsmitgliedschaft für ca. 35 € vorstellen?</div>
+      </div>
+      <a data-survey class="btn btn-primary btn-lg" href="#umfrage">Jetzt zur Umfrage (2 Minuten)</a>
+      <p style="margin:16px 0 0;font-size:.9rem;color:#c0b2f2">Nur Ja oder Nein. Der Link öffnet die Umfrage in einem neuen Tab.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="news" style="padding-top:20px">
+  <div class="wrap center">
+    <span class="eyebrow">Stay tuned for more</span>
+    <h2>Erhalten Sie Informationen, sobald wir starten!</h2>
+    <p class="lead">Tragen Sie sich ein und wir melden uns mit Neuigkeiten, Terminen und dem Eröffnungsdatum.</p>
+    <form class="news" id="newsForm" novalidate>
+      <input type="email" id="nMail" placeholder="Ihre E-Mail-Adresse" aria-label="E-Mail-Adresse für den Newsletter" autocomplete="off">
+      <button class="btn btn-teal" type="submit">Anmelden (Demo)</button>
+    </form>
+    <div class="result" id="newsOut" role="status" aria-live="polite" style="max-width:560px;margin:14px auto 0;text-align:left"></div>
+    <p style="font-size:.84rem;color:var(--muted);margin-top:10px">Demo: Die E-Mail-Adresse wird auf dieser Seite weder gespeichert noch versendet.</p>
+  </div>
+</section>
+
+<!-- IMPRESSUM -->
+<section id="impressum" class="alt">
+  <div class="wrap">
+    <h2>Impressum</h2>
+    <div class="imp">
+      <p><b>DEMO-Seite.</b> Diese Seite ist ein unverbindlicher Entwurf zur Veranschaulichung einer Idee. Es besteht kein Lokal, es gibt kein Angebot und es werden keine Leistungen verkauft. Alle Beispieltermine, Preise und Spiele sind Platzhalter.</p>
+      <h3>Verantwortlich für den Inhalt</h3>
+      <p>Silvio Mandala<br><span class="todo">[Straße und Hausnummer ergänzen]</span><br><span class="todo">[PLZ] Linz</span>, Österreich<br>E-Mail: <span class="todo">[E-Mail-Adresse ergänzen]</span></p>
+      <h3>Umfrage</h3>
+      <p>Die Umfrage wird auf einer externen Seite durchgeführt (Link im Abschnitt „Umfrage“). Für Inhalt und Datenschutz der Umfrage gelten die dortigen Angaben.</p>
+      <h3>Datenschutz</h3>
+      <p>Auf dieser Demo-Seite werden keine Eingaben gespeichert oder übertragen. Die Formulare für Reservierung, Feier-Anfrage und Newsletter zeigen nur an, wie ein späteres Angebot aussehen könnte. Die Seite verwendet keine Cookies und keine externen Dienste.</p>
+      <h3>Haftung</h3>
+      <p>Alle Angaben ohne Gewähr. Für externe Links sind ausschließlich deren Betreiber verantwortlich.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px">
+    <div><b style="color:#fff">Spieltreff Linz (Arbeitstitel)</b> · DEMO / Pre-Release<br>Ein Treffpunkt für Brett- und Kartenspiele.</div>
+    <div><a href="#impressum">Impressum</a> · <a href="#umfrage" data-survey>Zur Umfrage</a> · <a href="#top">Nach oben ↑</a></div>
+  </div>
+</footer>
+
+<div class="mobile-cta"><a data-survey class="btn btn-primary" href="#umfrage">Zur Umfrage (2 Minuten)</a></div>
+
+<noscript><p style="position:fixed;bottom:0;left:0;right:0;background:#fff2b3;padding:10px;text-align:center;margin:0">Für die Demo-Funktionen wird JavaScript benötigt.</p></noscript>
+
+<script>
+(function(){
+'use strict';
+var SURVEY_URL='https://www.evhamerling.at/umfrage/form.php?c=556892';
+var DEADLINE=new Date(2027,0,15,23,59,59);
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var pad=function(n){return (n<10?'0':'')+n};
+var iso=function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+var MONTHS=['Jänner','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+var WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
+var WDL=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function hash(s){var x=7;for(var i=0;i<s.length;i++){x=(x*31+s.charCodeAt(i))|0}return Math.abs(x)}
+function fmtDate(iso){var p=iso.split('-');var d=new Date(+p[0],+p[1]-1,+p[2]);return WDL[d.getDay()]+', '+d.getDate()+'. '+MONTHS[d.getMonth()]+' '+d.getFullYear()}
+
+/* Umfrage-Links */
+$$('[data-survey]').forEach(function(a){a.href=SURVEY_URL;a.target='_blank';a.rel='noopener'});
+(function(){
+  var days=Math.ceil((DEADLINE-new Date())/864e5);
+  var txt=days>0?('Noch '+days+(days===1?' Tag':' Tage')+' (bis 15. Jänner).'):'Die Umfrage ist beendet. Danke fürs Mitmachen!';
+  $$('[data-countdown]').forEach(function(e){e.textContent=txt});
+  $$('[data-countdown-pill]').forEach(function(e){e.textContent=days>0?('Noch '+days+(days===1?' Tag':' Tage')+' bis 15. Jänner'):'Umfrage beendet'});
+})();
+
+/* Menü */
+var menuBtn=$('#menuBtn'),menu=$('#menu');
+menuBtn.addEventListener('click',function(){var o=menu.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o)});
+$$('#menu a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')})});
+
+/* Lärmampel */
+var vol=$('#vol');
+function noise(){var v=+vol.value,g=$('#lg'),y=$('#ly'),r=$('#lr'),t=$('#volTxt');
+  g.classList.toggle('on',v<60);y.classList.toggle('on',v>=60&&v<75);r.classList.toggle('on',v>=75);
+  t.textContent=v+' dB: '+(v<60?'ruhig, alles bestens':v<75?'etwas lebhaft, bitte etwas leiser':'zu laut, bitte leiser sprechen')}
+vol.addEventListener('input',noise);noise();
+
+/* Auslastung (simuliert) */
+function occupancy(){
+  var now=new Date(),h=now.getHours()+now.getMinutes()/60,wd=now.getDay(),late=(wd===5||wd===6)?1:0;
+  var open=h>=16||h<late;
+  var bar=$('#occBar'),num=$('#occNum'),txt=$('#occTxt');
+  var closedNow=!open;
+  if(closedNow){h=19.5;wd=6;open=true}
+  var hh=h<16?h+24:h;
+  var base=.12+.7*Math.exp(-Math.pow(hh-19.8,2)/7)+(wd===5||wd===6?.1:0)-(wd===1?.1:0);
+  var n=Math.max(2,Math.min(46,Math.round(48*base+Math.sin(now.getMinutes())*2)));
+  bar.style.width=Math.round(n/48*100)+'%';bar.style.background=n<24?'var(--green)':n<38?'#e6a21a':'var(--coral)';
+  num.textContent=n+' / 48 Plätze';
+  txt.textContent=n<24?'Entspannt: es gibt noch viele freie Tische.':n<38?'Gut besucht: ein Platz ist meist noch frei.':'Fast voll: am besten einen Tisch reservieren.';
+  txt.textContent=(closedNow?'Beispiel für einen Samstag um 19:30 Uhr (aktuell geschlossen, wir öffnen täglich um 16:00 Uhr). ':'')+txt.textContent+' (Simulation)';
+}
+occupancy();setInterval(occupancy,60000);
+
+/* Preisrechner */
+var visits=$('#visits');
+function calc(){var n=+visits.value,day=n*8,mon=35,t=$('#visitsTxt');
+  if(day<=mon){t.textContent=n+' Besuche pro Monat: Tageskarten kosten ca. '+day+' €, das ist günstiger als die Monatskarte (35 €).'}
+  else{t.textContent=n+' Besuche pro Monat: Die Monatskarte (35 €) spart ca. '+(day-mon)+' € gegenüber Tageskarten ('+day+' €).'}}
+visits.addEventListener('input',calc);calc();
+
+/* ---------- Tischreservierung ---------- */
+var TABLES=[
+ {id:'R1',cap:2,x:4,y:12,w:12,h:15,res:true},{id:'R2',cap:4,x:22,y:12,w:17,h:16,res:true},{id:'R3',cap:4,x:44,y:12,w:17,h:16,res:true},
+ {id:'R4',cap:6,x:4,y:40,w:22,h:16,res:true},{id:'R5',cap:6,x:32,y:40,w:22,h:16,res:true},{id:'R6',cap:8,x:4,y:68,w:28,h:17,res:true},
+ {id:'S1',cap:4,x:66,y:12,w:17,h:16},{id:'S2',cap:4,x:66,y:40,w:17,h:16},{id:'S3',cap:6,x:62,y:68,w:22,h:16},
+ {id:'S4',cap:2,x:86,y:12,w:11,h:14},{id:'S5',cap:2,x:86,y:40,w:11,h:14},{id:'S6',cap:4,x:38,y:68,w:17,h:16}
+];
+var selTable=null;
+var rDate=$('#rDate'),rTime=$('#rTime'),rPers=$('#rPers'),plan=$('#plan');
+(function initRes(){
+  var t=new Date();rDate.min=iso(t);rDate.value=iso(new Date(t.getFullYear(),t.getMonth(),t.getDate()+(t.getHours()>=20?2:1)));
+  for(var h=16;h<=22;h++){[0,30].forEach(function(m){if(h===22&&m===30)return;var s=pad(h)+':'+pad(m);rTime.insertAdjacentHTML('beforeend','<option>'+s+'</option>')})}
+  rTime.value='18:00';
+  for(var i=1;i<=8;i++){rPers.insertAdjacentHTML('beforeend','<option value="'+i+'">'+i+(i===1?' Person':' Personen')+'</option>')}
+  rPers.value='4';
+  var html='';
+  TABLES.forEach(function(t){html+='<button type="button" class="tbl" data-id="'+t.id+'" style="left:'+t.x+'%;top:'+t.y+'%;width:'+t.w+'%;height:'+t.h+'%"></button>'});
+  html+='<div class="zone" style="left:86%;top:28%;width:11%;height:10%">Automat</div><div class="zone" style="left:86%;top:56%;width:11%;height:10%">Betreuung</div><div class="zone" style="left:88%;top:70%;width:10%;height:26%">Spiele-regal</div><div class="zone" style="left:60%;top:90%;width:18%;height:8%">Eingang</div>';
+  plan.innerHTML=html;
+})();
+function renderPlan(){
+  var d=rDate.value,tm=rTime.value,p=+rPers.value;
+  $$('.tbl',plan).forEach(function(b){
+    var t=TABLES.filter(function(x){return x.id===b.dataset.id})[0];
+    var booked=t.res&&(hash(d+tm+t.id)%100<38);
+    var small=t.cap<p;
+    b.className='tbl';b.disabled=false;
+    var label=t.id+'<small>'+t.cap+' Pl.</small>';
+    if(!t.res){b.classList.add('walk');b.disabled=true;label=t.id+'<small>spontan</small>'}
+    else if(booked){b.classList.add('res');b.disabled=true;label=t.id+'<small>belegt</small>'}
+    else if(small){b.classList.add('small');b.disabled=true;label=t.id+'<small>zu klein</small>'}
+    if(selTable===t.id&&!b.disabled){b.classList.add('sel')}
+    else if(selTable===t.id){selTable=null}
+    b.innerHTML=label;
+    b.setAttribute('aria-label','Tisch '+t.id+', '+t.cap+' Plätze'+(booked?', belegt':!t.res?', ohne Reservierung':small?', zu klein':''));
+  });
+  var s=$('#rSel');s.textContent=selTable?('· gewählt: '+selTable):'';
+}
+plan.addEventListener('click',function(e){var b=e.target.closest('.tbl');if(!b||b.disabled)return;selTable=(selTable===b.dataset.id)?null:b.dataset.id;renderPlan()});
+[rDate,rTime,rPers].forEach(function(e){e.addEventListener('change',renderPlan)});
+renderPlan();
+$('#resForm').addEventListener('submit',function(e){
+  e.preventDefault();var out=$('#resOut'),name=$('#rName').value.trim(),mail=$('#rMail').value.trim();
+  out.className='result show err';
+  if(!rDate.value){out.innerHTML='<h4>Bitte ein Datum wählen.</h4>';return}
+  if(!selTable){out.innerHTML='<h4>Bitte einen freien Tisch im Raumplan wählen.</h4>';return}
+  if(!name){out.innerHTML='<h4>Bitte einen Namen angeben.</h4>';$('#rName').focus();return}
+  if(mail&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){out.innerHTML='<h4>Die E-Mail-Adresse sieht nicht korrekt aus.</h4>';return}
+  var code='DEMO-'+(hash(rDate.value+rTime.value+selTable+name)%9000+1000);
+  out.className='result show';
+  out.innerHTML='<h4>Demo-Reservierung erstellt: '+code+'</h4><p style="margin:0">'+esc(name)+', Tisch '+selTable+' für '+rPers.value+(+rPers.value===1?' Person':' Personen')+'<br>'+fmtDate(rDate.value)+', ab '+rTime.value+' Uhr ('+$('#rDur').value+' Std.)</p><p class="mini">Das war nur eine Vorschau: Es wurde nichts gespeichert und keine E-Mail verschickt. Wenn Ihnen die Idee gefällt, helfen Sie mit der Umfrage, dass es dieses Angebot wirklich gibt. <a data-survey href="#umfrage">Zur Umfrage</a></p>';
+  $$('[data-survey]',out).forEach(function(a){a.href=SURVEY_URL;a.target='_blank';a.rel='noopener'});
+});
+
+/* ---------- Feier-Anfrage ---------- */
+(function(){var t=new Date();$('#pDate').min=iso(t);$('#pDate').value=iso(new Date(t.getFullYear(),t.getMonth(),t.getDate()+21))})();
+$('#partyForm').addEventListener('submit',function(e){
+  e.preventDefault();var out=$('#partyOut'),name=$('#pName').value.trim(),mail=$('#pMail').value.trim(),n=+$('#pPers').value;
+  out.className='result show err';
+  if(!name){out.innerHTML='<h4>Bitte einen Namen angeben.</h4>';$('#pName').focus();return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){out.innerHTML='<h4>Bitte eine gültige E-Mail-Adresse angeben.</h4>';$('#pMail').focus();return}
+  if(!(n>=4&&n<=48)){out.innerHTML='<h4>Bitte 4 bis 48 Personen angeben.</h4>';return}
+  var wishes=$$('#partyForm .checks input:checked').map(function(i){return i.value});
+  var code='DEMO-F'+(hash(name+$('#pDate').value)%9000+1000);
+  out.className='result show';
+  out.innerHTML='<h4>Demo-Anfrage erstellt: '+code+'</h4><p style="margin:0">'+esc($('#pType').value)+' für ca. '+n+' Personen am '+($('#pDate').value?fmtDate($('#pDate').value):'(Termin offen)')+'.'+(wishes.length?'<br>Wünsche: '+esc(wishes.join(', ')):'')+'</p><p class="mini">In der echten Version würden wir uns innerhalb von zwei Werktagen bei Ihnen melden. Hier wurde nichts gespeichert oder versendet.</p>';
+});
+
+/* ---------- Eventkalender ---------- */
+var CATS={spiel:'Spieleabend',pre:'Pre-Release',turnier:'Turnier',familie:'Familie',einsteiger:'Einsteiger'};
+var activeCats={spiel:true,pre:true,turnier:true,familie:true,einsteiger:true};
+var joined={};
+function eventsFor(d){
+  var ev=[],wd=d.getDay(),dom=d.getDate(),nth=Math.ceil(dom/7),key=iso(d);
+  if(wd===3)ev.push({c:'spiel',t:'18:00–22:00',n:'Offener Spieleabend',d:'Spontan mitspielen, Betreuung erklärt gern neue Spiele.',seats:40});
+  if(wd===4)ev.push({c:'spiel',t:'18:00–22:00',n:'Kartenspiel-Abend',d:'Klassiker und Neuheiten mit Karten.',seats:24});
+  if(wd===5)ev.push({c:'einsteiger',t:'16:00–18:00',n:'Spiele lernen: Einsteigerrunde',d:'Drei Spiele in zwei Stunden, ganz ohne Vorkenntnisse.',seats:16});
+  if(wd===6)ev.push({c:'familie',t:'16:00–18:30',n:'Familiennachmittag',d:'Spiele für Kinder ab 6 Jahren und ihre Eltern.',seats:30});
+  if(wd===0)ev.push({c:'spiel',t:'17:00–21:00',n:'Strategie-Sonntag',d:'Längere Spiele in ruhiger Runde.',seats:20});
+  if(wd===6&&nth===1)ev.push({c:'turnier',t:'19:00–22:30',n:'Kooperatives Turnier',d:'Alle Tische gegen das Spiel, Punkte für ein gemeinsames Ziel.',seats:30});
+  if(wd===6&&nth===3)ev.push({c:'pre',t:'19:00–23:30',n:'Pre-Release-Turnier (Kartenspiel)',d:'Das neue Set vor dem offiziellen Start spielen, z. B. Magic oder Lorcana. Anmeldung nötig.',seats:24});
+  if(wd===0&&nth===3)ev.push({c:'pre',t:'17:00–21:00',n:'Pre-Release: Zweiter Tag',d:'Zweite Runde für alle, die am Samstag nicht dabei waren.',seats:16});
+  ev.forEach(function(e,i){e.id=key+'-'+i;var taken=hash(e.id)%Math.floor(e.seats*0.8);e.taken=taken+(joined[e.id]?1:0);e.date=key});
+  return ev;
+}
+var today=new Date();today.setHours(0,0,0,0);
+var calY=today<new Date(2027,0,1)?2027:today.getFullYear(),calM=today<new Date(2027,0,1)?0:today.getMonth();
+var selDay=null;
+function buildFilter(){
+  var f=$('#calFilter'),h='';
+  Object.keys(CATS).forEach(function(k){h+='<button type="button" class="chip" data-k="'+k+'" aria-pressed="true"><span class="dot c-'+k+'" style="display:inline-block;margin-right:6px"></span>'+CATS[k]+'</button>'});
+  f.innerHTML=h;
+  f.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;var k=b.dataset.k;activeCats[k]=!activeCats[k];b.setAttribute('aria-pressed',activeCats[k]);renderCal()});
+}
+function renderCal(){
+  $('#calTitle').textContent=MONTHS[calM]+' '+calY;
+  var first=new Date(calY,calM,1),startOffset=(first.getDay()+6)%7,days=new Date(calY,calM+1,0).getDate();
+  var h='';['Mo','Di','Mi','Do','Fr','Sa','So'].forEach(function(d){h+='<div class="dow">'+d+'</div>'});
+  for(var i=0;i<startOffset;i++)h+='<div></div>';
+  for(var d=1;d<=days;d++){
+    var dt=new Date(calY,calM,d),key=iso(dt),evs=eventsFor(dt).filter(function(e){return activeCats[e.c]});
+    var cls='day'+(dt.getTime()===today.getTime()?' today':'')+(selDay===key?' sel':'');
+    var dots=evs.map(function(e){return '<span class="dot c-'+e.c+'"></span>'}).join('');
+    h+='<button type="button" class="'+cls+'" data-d="'+key+'" aria-label="'+d+'. '+MONTHS[calM]+', '+evs.length+' Veranstaltungen"><span class="n">'+d+'</span><span class="dots">'+dots+'</span></button>';
+  }
+  $('#cal').innerHTML=h;
+  if(!selDay||selDay.slice(0,7)!==calY+'-'+pad(calM+1)){
+    var pick=null;for(var x=1;x<=days&&!pick;x++){var dd=new Date(calY,calM,x);if(dd>=today&&eventsFor(dd).some(function(e){return activeCats[e.c]}))pick=iso(dd)}
+    selDay=pick||(calY+'-'+pad(calM+1)+'-01');
+    $$('#cal .day').forEach(function(b){b.classList.toggle('sel',b.dataset.d===selDay)});
+  }
+  renderDay();
+}
+function renderDay(){
+  var p=selDay.split('-'),dt=new Date(+p[0],+p[1]-1,+p[2]);
+  $('#dayTitle').textContent=WDL[dt.getDay()]+', '+dt.getDate()+'. '+MONTHS[dt.getMonth()];
+  var evs=eventsFor(dt).filter(function(e){return activeCats[e.c]}),h='';
+  if(!evs.length)h='<p style="color:var(--muted)">An diesem Tag gibt es keine Veranstaltung in den gewählten Kategorien. Das Lokal ist trotzdem ab 16:00 Uhr zum freien Spielen offen.</p>';
+  evs.forEach(function(e){
+    var left=Math.max(0,e.seats-e.taken),isJ=!!joined[e.id],past=dt<today;
+    h+='<div class="ev c-'+e.c+'"><span class="tag c-'+e.c+'">'+(e.c==='pre'?'Pre-Release':CATS[e.c])+'</span><h4>'+esc(e.n)+'</h4><div class="meta">'+e.t+' Uhr</div><div class="meta">'+esc(e.d)+'</div>'
+      +'<div class="row"><span class="seats">'+(left>0?left+' Plätze frei':'ausgebucht')+'</span>'
+      +(past?'':'<button type="button" class="btn btn-sm '+(isJ?'btn-ghost':'btn-teal')+'" data-join="'+e.id+'" '+(left<=0&&!isJ?'disabled':'')+'>'+(isJ?'Abmelden':'Anmelden (Demo)')+'</button>')+'</div></div>';
+  });
+  $('#dayList').innerHTML=h;
+}
+$('#cal').addEventListener('click',function(e){var b=e.target.closest('.day');if(!b)return;selDay=b.dataset.d;$$('#cal .day').forEach(function(x){x.classList.toggle('sel',x===b)});renderDay()});
+$('#dayList').addEventListener('click',function(e){var b=e.target.closest('[data-join]');if(!b)return;var id=b.dataset.join;joined[id]=!joined[id];renderCal()});
+$('#calPrev').addEventListener('click',function(){calM--;if(calM<0){calM=11;calY--}selDay=null;renderCal()});
+$('#calNext').addEventListener('click',function(){calM++;if(calM>11){calM=0;calY++}selDay=null;renderCal()});
+buildFilter();renderCal();
+
+/* ---------- Koop-Turnier ---------- */
+var KT=[{n:'Tisch 1',g:'Pandemie',p:0},{n:'Tisch 2',g:'Hanabi',p:0},{n:'Tisch 3',g:'The Crew',p:0},{n:'Tisch 4',g:'Spirit Island',p:0},{n:'Tisch 5',g:'Mysterium',p:0},{n:'Tisch 6',g:'Just One',p:0}];
+var GOAL=120;
+function renderKoop(){
+  var h='',sum=0;
+  KT.forEach(function(t,i){sum+=t.p;h+='<div class="ktable"><h4>'+t.n+'</h4><p>'+t.g+'</p><div class="pts"><button type="button" data-k="'+i+'" data-d="-1" aria-label="'+t.n+' minus">−</button><b>'+t.p+'</b><button type="button" data-k="'+i+'" data-d="1" aria-label="'+t.n+' plus">+</button></div></div>'});
+  $('#koopBoard').innerHTML=h;
+  var pct=Math.min(100,sum/GOAL*100);$('#goalBar').style.width=pct+'%';
+  var m=sum>=120?'Gold! Alle haben es gemeinsam geschafft.':sum>=80?'Silber erreicht, Gold ist in Sicht.':sum>=40?'Bronze erreicht, weiter so!':'Noch kein Meilenstein, auf geht’s!';
+  $('#goalTxt').textContent=sum+' von '+GOAL+' Punkten: '+m;
+}
+$('#koopBoard').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=+b.dataset.k,d=+b.dataset.d;KT[i].p=Math.max(0,Math.min(40,KT[i].p+d*3));renderKoop()});
+$('#koopSim').addEventListener('click',function(){KT.forEach(function(t){t.p=Math.min(40,t.p+Math.floor(Math.random()*7)+1)});renderKoop()});
+$('#koopReset').addEventListener('click',function(){KT.forEach(function(t){t.p=0});renderKoop()});
+renderKoop();
+
+/* ---------- Spielesammlung ---------- */
+// [Titel, min Spieler, max Spieler, Minuten, ab Alter, Art(en), Regal, Komplexität 1-5]
+var GAMES=[
+['Azul',2,4,40,8,['Familie','Legespiel'],'A1',2],['Carcassonne',2,5,40,7,['Familie','Legespiel'],'A2',2],['Catan',3,4,90,10,['Familie','Strategie'],'A3',3],
+['Ticket to Ride',2,5,60,8,['Familie','Strategie'],'A4',2],['Kingdomino',2,4,20,8,['Familie','Legespiel'],'A5',1],['Cascadia',1,4,40,10,['Familie','Legespiel'],'A6',2],
+['Splendor',2,4,30,10,['Familie','Strategie'],'B1',2],['7 Wonders',2,7,30,10,['Strategie','Karten'],'B2',3],['7 Wonders Duel',2,2,30,10,['Zwei Spieler','Karten'],'B3',3],
+['Wingspan',1,5,60,10,['Strategie','Karten'],'B4',3],['Terraforming Mars',1,5,120,12,['Strategie'],'B5',4],['Agricola',1,4,120,12,['Strategie'],'B6',4],
+['Everdell',1,4,70,13,['Strategie'],'C1',3],['Root',2,4,80,10,['Strategie'],'C2',4],['Dominion',2,4,30,13,['Karten','Strategie'],'C3',3],
+['Pandemie',2,4,45,8,['Kooperativ','Familie'],'D1',2],['Hanabi',2,5,25,8,['Kooperativ','Karten'],'D2',1],['The Crew',2,5,20,10,['Kooperativ','Karten'],'D3',2],
+['Spirit Island',1,4,110,13,['Kooperativ','Strategie'],'D4',5],['Das verbotene Labyrinth',2,4,30,10,['Kooperativ','Familie'],'D5',1],['Mysterium',2,7,45,10,['Kooperativ','Party'],'D6',2],
+['Just One',3,7,20,8,['Kooperativ','Party'],'E1',1],['Codenames',2,8,15,10,['Party'],'E2',1],['Dixit',3,8,30,8,['Party','Familie'],'E3',1],
+['Concept',4,12,40,10,['Party'],'E4',2],['Dobble',2,8,15,6,['Party','Karten','Kinder'],'E5',1],['Exploding Kittens',2,5,15,7,['Party','Karten'],'E6',1],
+['Love Letter',2,6,20,10,['Karten'],'F1',1],['Uno',2,10,30,7,['Karten','Familie'],'F2',1],['Bohnanza',2,7,45,12,['Karten'],'F3',2],
+['Patchwork',2,2,25,8,['Zwei Spieler','Legespiel'],'F4',2],['Jaipur',2,2,30,12,['Zwei Spieler','Karten'],'F5',2],['Qwirkle',2,4,45,6,['Familie','Legespiel'],'F6',1],
+['Rummikub',2,4,60,8,['Familie'],'G1',1],['Mensch ärgere Dich nicht',2,4,40,6,['Kinder','Familie'],'G2',1],['Das verrückte Labyrinth',2,4,20,7,['Kinder','Familie'],'G3',1],
+['Scotland Yard',3,6,45,8,['Familie'],'G4',2],['Takenoko',2,4,45,8,['Familie','Strategie'],'G5',2],['Sagrada',1,4,40,13,['Strategie','Legespiel'],'G6',3]
+];
+var COLORS=['#ef476f','#5b3fd1','#1fa2e0','#9b5de5','#ffb81c','#14b88a','#c2477f','#5d5a7d'];
+var catSet={};GAMES.forEach(function(g){g[5].forEach(function(c){catSet[c]=1})});
+var gPlayers=$('#gPlayers'),gCat=$('#gCat'),gTime=$('#gTime'),gSort=$('#gSort'),gSearch=$('#gSearch');
+for(var i=1;i<=8;i++)gPlayers.insertAdjacentHTML('beforeend','<option value="'+i+'">'+i+(i===1?' Person':' Personen')+'</option>');
+gPlayers.insertAdjacentHTML('beforeend','<option value="10">9 oder mehr</option>');
+Object.keys(catSet).sort().forEach(function(c){gCat.insertAdjacentHTML('beforeend','<option>'+c+'</option>')});
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+function highlight(t,q){if(!q)return esc(t);var nt=norm(t),i=nt.indexOf(q);if(i<0)return esc(t);return esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length))}
+function renderGames(){
+  var q=norm(gSearch.value.trim()),pl=+gPlayers.value,tm=+gTime.value,ct=gCat.value,so=gSort.value;
+  var list=GAMES.filter(function(g){
+    if(q){var hay=norm(g[0]+' '+g[5].join(' ')+' '+(g[5].indexOf('Kooperativ')>=0?'koop kooperativ zusammen':''));if(hay.indexOf(q)<0)return false}
+    if(pl&&!(pl>=g[1]&&pl<=g[2])&&!(pl===10&&g[2]>=8))return false;
+    if(tm&&g[3]>tm)return false;
+    if(ct&&g[5].indexOf(ct)<0)return false;
+    return true});
+  list.sort(function(a,b){return so==='time'?a[3]-b[3]||a[0].localeCompare(b[0],'de'):so==='new'?a[7]-b[7]||a[0].localeCompare(b[0],'de'):a[0].localeCompare(b[0],'de')});
+  $('#gCount').textContent=list.length+' von '+GAMES.length+' Beispielspielen'+(list.length!==GAMES.length?' (gefiltert)':'');
+  var h='';
+  list.forEach(function(g){
+    var col=COLORS[hash(g[0])%COLORS.length];
+    h+='<article class="game"><div class="box" style="background:'+col+'" aria-hidden="true">'+esc(g[0].charAt(0))+'</div><div><h4>'+highlight(g[0],q)+'</h4>'
+      +'<div class="st">'+(g[1]===g[2]?g[1]:g[1]+'–'+g[2])+' Spieler · ca. '+g[3]+' Min. · ab '+g[4]+' J.</div>'
+      +'<div class="tags">'+g[5].map(function(c){return '<span'+(c==='Kooperativ'?' class="k"':'')+'>'+esc(c)+'</span>'}).join('')+'<span style="background:#f0f0f0;color:#555">Regal '+g[6]+'</span></div></div></article>';
+  });
+  $('#coll').innerHTML=h||'<div class="empty"><b>Kein Treffer.</b><br>Versuchen Sie weniger Filter oder einen anderen Begriff. In der echten Sammlung werden es deutlich mehr Spiele sein.</div>';
+}
+[gSearch,gPlayers,gTime,gCat,gSort].forEach(function(e){e.addEventListener('input',renderGames);e.addEventListener('change',renderGames)});
+var PRESETS=[['Wir sind 4, 45 Minuten',{p:'4',t:'60',c:'',s:''}],['Kooperativ spielen',{p:'',t:'',c:'Kooperativ',s:''}],['Zu zweit',{p:'2',t:'',c:'',s:''}],['Schnell erklärt',{p:'',t:'30',c:'',s:'',sort:'new'}],['Party mit vielen',{p:'10',t:'',c:'Party',s:''}],['Alle Filter löschen',{p:'',t:'',c:'',s:'',reset:1}]];
+$('#presets').innerHTML=PRESETS.map(function(p,i){return '<button type="button" class="chip" data-i="'+i+'">'+p[0]+'</button>'}).join('');
+$('#presets').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;var v=PRESETS[+b.dataset.i][1];gPlayers.value=v.p;gTime.value=v.t;gCat.value=v.c;gSearch.value=v.s;gSort.value=v.sort||'az';renderGames()});
+renderGames();
+
+/* ---------- Newsletter ---------- */
+$('#newsForm').addEventListener('submit',function(e){
+  e.preventDefault();var m=$('#nMail').value.trim(),out=$('#newsOut');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){out.className='result show err';out.innerHTML='<h4>Bitte eine gültige E-Mail-Adresse eingeben.</h4>';return}
+  out.className='result show';out.innerHTML='<h4>Danke, das war die Demo!</h4><p style="margin:0">In der echten Version würden wir '+esc(m)+' für Neuigkeiten vormerken. Hier wurde nichts gespeichert.</p>';
+  $('#nMail').value='';
+});
+
+/* Regal in Bild 5 */
+(function(){
+  var g=$('#shelf'),cols=['#ef476f','#5b3fd1','#1fa2e0','#ffb81c','#9b5de5','#14b88a','#c2477f','#2a2652'],h='',seed=3;
+  function r(){seed=(seed*9301+49297)%233280;return seed/233280}
+  for(var row=0;row<4;row++){
+    var x=50,y=48+row*66;h+='<rect x="42" y="'+(y+54)+'" width="336" height="8" fill="#a8703a"/>';
+    while(x<360){var w=18+Math.floor(r()*14),ht=36+Math.floor(r()*16),c=cols[Math.floor(r()*cols.length)];
+      h+='<rect x="'+x+'" y="'+(y+54-ht)+'" width="'+w+'" height="'+ht+'" rx="2" fill="'+c+'"/><rect x="'+(x+3)+'" y="'+(y+60-ht)+'" width="'+(w-6)+'" height="6" rx="2" fill="#fff" opacity=".55"/>';
+      x+=w+3}
+  }
+  g.innerHTML=h;
+})();
+})();
+</script>
+</body>
+</html>
