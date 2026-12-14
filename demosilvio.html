@@ -198,6 +198,65 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 .price.dark li{border-color:#3a3a40;color:#d7d7dc}.price.dark .muted{color:#a8a8b0}
 .card.calc{margin-top:24px;display:grid;grid-template-columns:1fr 1.3fr;gap:32px;align-items:center}
 
+/* Börse */
+.bsearch{position:relative;margin-bottom:24px}
+.bsearch input{padding:14px 18px 14px 46px;font-size:1rem;border-radius:999px}
+.bsearch svg{position:absolute;left:18px;top:50%;margin-top:-10px;width:20px;height:20px;stroke:var(--muted);fill:none;stroke-width:2}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:22px}
+.bcard{display:flex;flex-direction:column;gap:10px}
+.bcard .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.bcard .dates{font-size:.72rem;color:var(--muted);text-align:right;line-height:1.4}
+.bcard .dates b{color:var(--ink);font-weight:600}
+.chatbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:7px 13px;font-weight:600;font-size:.8rem;line-height:1;font-family:inherit;cursor:pointer}
+.chatbtn:hover{background:var(--ink);color:#fff}
+.chatbtn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+.cover{aspect-ratio:3/4;border-radius:10px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;color:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.cover svg.pat{position:absolute;inset:0;width:100%;height:100%}
+.cover b{position:relative;font-size:1.15rem;line-height:1.15;letter-spacing:-.01em;text-shadow:0 1px 8px rgba(0,0,0,.35);font-weight:650}
+.cover small{position:relative;opacity:.92;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.bcard .info{font-size:.88rem}
+.bcard .info .muted{display:block;font-size:.82rem}
+.bcard.fixed .cover:after{content:"Termin fixiert";position:absolute;top:10px;left:10px;background:#fff;color:var(--ink);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:6px;font-weight:600}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:16px 0}
+.toast{border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:10px;padding:12px 16px;margin:18px 0 0;display:none;font-size:.92rem;background:#fff}
+.toast.show{display:block}
+.modal{position:fixed;inset:0;background:rgba(17,17,19,.5);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal.show{display:flex}
+.chat{background:#fff;border-radius:18px;width:100%;max-width:500px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.chat header{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.chat .msgs{padding:16px 18px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:10px;min-height:190px}
+.msg{max-width:84%;padding:9px 13px;border-radius:14px;background:var(--soft);font-size:.92rem}
+.msg.me{align-self:flex-end;background:var(--ink);color:#fff}
+.msg small{display:block;opacity:.65;font-size:.7rem;margin-bottom:2px}
+.msg.sys{align-self:center;background:transparent;border:1px dashed var(--line);color:var(--muted);font-size:.8rem;text-align:center;max-width:94%}
+.chat .term{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chat .term select{width:auto;padding:8px 10px;font-size:.85rem}
+.chat form{display:flex;gap:8px;padding:12px 18px 16px;border-top:1px solid var(--line)}
+.chat form input{flex:1}
+.x{background:none;border:0;font-size:1.6rem;cursor:pointer;line-height:1;padding:4px 8px;color:var(--ink);font-family:inherit}
+/* Kalender */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 0}
+.cal .h{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center}
+.cal button.d{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 0;font-weight:500;font-size:.95rem;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink)}
+.cal button.d small{font-size:.62rem;color:var(--muted)}
+.cal button.d[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cal button.d[aria-pressed=true] small{color:#cfcfd5}
+.cal button.blank{visibility:hidden}
+.tagbox,.sug{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.htag{border:1px solid var(--line);border-radius:99px;padding:6px 13px;font-weight:500;font-size:.85rem;font-family:inherit;background:#fff;cursor:pointer;color:var(--ink)}
+.htag.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.match{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.match:last-child{border-bottom:1px solid var(--line)}
+/* Tische */
+#tsvg .ch{fill:#3a3a40;transition:opacity .4s}
+#tsvg .tb{fill:#fff;stroke:#111113;stroke-width:2}
+#tsvg #gB{transition:transform .55s ease}
+#tsvg.joined #gB{transform:translateY(-56px)}
+#tsvg.joined .hide{opacity:0}
+#tsvg .ce{opacity:0}
+#tsvg.joined .ce{opacity:1}
+.machine i.shelf:after{background:repeating-linear-gradient(0deg,rgba(255,255,255,.85) 0 2px,transparent 2px 12px)}
+
 /* Impressum */
 .imp h3{margin-top:1.6em;font-size:1rem}
 .imp{max-width:70ch;font-size:.95rem}
@@ -285,9 +344,34 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
       <div><b>10</b><span>Ein kleines Regal mit preiswerten, bekannten und leicht zugänglichen Brett- und Kartenspielen</span></div>
     </div>
     <div class="machines">
-      <div class="machine"><i aria-hidden="true"></i><div><b>Automat 1</b><small>Getränke und Snacks</small></div></div>
-      <div class="machine"><i aria-hidden="true"></i><div><b>Automat 2</b><small>Sammelkarten und TCG-Produkte</small></div></div>
+      <div class="machine"><i aria-hidden="true"></i><div><b>Ein Automat</b><small>Gefüllt mit Getränken, Snacks und Essen</small></div></div>
+      <div class="machine"><i class="shelf" aria-hidden="true"></i><div><b>Kleines Spieleregal</b><small>Preiswerte, bekannte Brett- und Kartenspiele</small></div></div>
     </div>
+    
+    <div class="card" style="margin-top:56px">
+      <div class="grid g2" style="gap:48px;align-items:center">
+        <div>
+          <h3>Flexible Tische</h3>
+          <p class="muted">Die Tische sind schmal und leicht. Zwei Tische lassen sich zusammenschieben: So entsteht eine doppelt so breite Spielfläche für große Brettspiele.</p>
+          <div class="chips"><button class="chip" id="tsOne" type="button" aria-pressed="true">Einzeln</button><button class="chip" id="tsTwo" type="button" aria-pressed="false">Zusammengeschoben</button></div>
+          <p class="small muted" id="tsTxt" style="margin:0"></p>
+        </div>
+        <svg id="tsvg" viewBox="0 0 640 270" role="img" aria-label="Draufsicht: zwei schmale Tische, einzeln und zusammengeschoben" style="width:100%;height:auto;background:var(--soft);border-radius:12px">
+          <g id="gA">
+            <rect class="ch" x="180" y="16" width="70" height="22" rx="8"/><rect class="ch" x="390" y="16" width="70" height="22" rx="8"/>
+            <rect class="tb" x="120" y="40" width="400" height="64" rx="8"/>
+            <rect class="ch hide" x="180" y="108" width="70" height="22" rx="8"/><rect class="ch hide" x="390" y="108" width="70" height="22" rx="8"/>
+          </g>
+          <g id="gB">
+            <rect class="ch hide" x="180" y="136" width="70" height="22" rx="8"/><rect class="ch hide" x="390" y="136" width="70" height="22" rx="8"/>
+            <rect class="tb" x="120" y="160" width="400" height="64" rx="8"/>
+            <rect class="ch" x="180" y="228" width="70" height="22" rx="8"/><rect class="ch" x="390" y="228" width="70" height="22" rx="8"/>
+          </g>
+          <rect class="ch ce" x="92" y="84" width="22" height="40" rx="8"/><rect class="ch ce" x="526" y="84" width="22" height="40" rx="8"/>
+        </svg>
+      </div>
+    </div>
+
     <div class="grid g2" style="gap:64px;margin-top:64px;align-items:center">
       <p class="quote">Die Menschen, ihre Spiele, ihre Persönlichkeiten und ihre Geschichten verleihen dem Lokal seine Farben.</p>
       <div class="card soft"><h3>Standort</h3><p class="muted" style="margin:0">Nicht unbedingt im Zentrum. Wichtiger sind eine gute Anbindung an öffentliche Verkehrsmittel und ausreichend kostenlose Parkmöglichkeiten in der Nähe.</p></div>
@@ -299,7 +383,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 <section id="digital">
   <div class="wrap">
     <div class="label"><b>03</b> Webseite und digitale Infrastruktur</div>
-    <div class="grid g2" style="gap:64px;margin-bottom:40px"><h2>Keine App. Nur eine Webseite.</h2><p class="lead">Das gesamte System läuft über eine moderne, für Smartphones optimierte Webseite. Gäste müssen nichts installieren.</p></div>
+    <div class="grid g2" style="gap:64px;margin-bottom:40px"><h2>Keine App. Nur eine Webseite.</h2><p class="lead">Das gesamte System läuft über eine moderne, für Smartphones optimierte Webseite. Gäste müssen nichts installieren. Sie ist so gestaltet, dass sie einfach, intuitiv und selbsterklärend zu bedienen ist.</p></div>
 
     <h3 style="margin-top:8px">Struktur der Webseite</h3>
     <div class="root">Club-Webseite</div><div class="stem"></div><div class="rail"></div>
@@ -307,9 +391,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
       <div class="col"><h4>Öffentlich</h4><div class="sub">Für alle sichtbar</div><ul>
         <li>Start und Idee des Clubs</li><li>Öffnungszeiten und Veranstaltungen</li><li>Verfügbare Spielmöglichkeiten</li><li>Live-Anzeige der Besucherzahl</li><li>Unsere Geschichte</li><li>Preise</li></ul></div>
       <div class="col"><h4>Mitgliederbereich</h4><div class="sub">Nach Registrierung</div><ul>
-        <li>Benutzerkonto und persönlicher QR-Code</li><li>Tageskarte kaufen, Monatsmitgliedschaft abschließen</li><li>Tischreservierung</li><li>Digitale Spielebörse</li><li>Forum und Spieltermine</li></ul></div>
+        <li>Benutzerkonto und persönlicher QR-Code</li><li>Tageskarte kaufen, Monatsmitgliedschaft abschließen</li><li>Tischreservierung</li><li>Digitale Spielebörse mit Chat</li><li>Spielkalender mit Hashtags</li><li>Forum und Spieltermine</li><li>Status der Betreuungsperson</li></ul></div>
       <div class="col"><h4>Vor Ort</h4><div class="sub">Im Lokal</div><ul>
-        <li>Scanner am Eingang (Ein- und Austritt)</li><li>Status der Betreuungsperson</li><li>Lärmsignal mit Schallpegelmessung</li><li>Verkaufsautomaten</li><li>Infokärtchen mit QR-Code</li></ul></div>
+        <li>Scanner am Eingang (Ein- und Austritt)</li><li>Ein Mitarbeiter, der für Sie vor Ort ist</li><li>Lärmsignal mit Schallpegelmessung</li><li>Verkaufsautomat mit Getränken und Essen</li><li>Infokärtchen mit QR-Code</li></ul></div>
     </div>
 
     <h3 style="margin-top:56px">Wer darf was?</h3>
@@ -318,7 +402,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
       <tbody>
         <tr><td>Infos, Zeiten, Live-Anzeige ansehen</td><td class="yes">●</td><td class="yes">●</td><td class="yes">●</td><td class="yes">●</td></tr>
         <tr><td>Registrieren, Konto und QR-Code</td><td class="yes">●</td><td class="yes">●</td><td class="no">–</td><td class="no">–</td></tr>
-        <tr><td>Reservieren, Forum, Spielebörse</td><td class="no">–</td><td class="yes">●</td><td class="yes">●</td><td class="yes">●</td></tr>
+        <tr><td>Reservieren, Spielebörse, Kalender, Forum</td><td class="no">–</td><td class="yes">●</td><td class="yes">●</td><td class="yes">●</td></tr>
         <tr><td>Scans prüfen, Status setzen, Neue unterstützen</td><td class="no">–</td><td class="no">–</td><td class="yes">●</td><td class="yes">●</td></tr>
         <tr><td>Preise, Tische, Öffnungszeiten, Auswertungen verwalten</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="yes">●</td></tr>
       </tbody>
@@ -380,7 +464,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
       <div><b>2. Draufhalten</b><span class="muted small">Das Quadrat im Bild zeigen, einen Moment ruhig halten, bis ein Link erscheint.</span></div>
       <div><b>3. Link antippen</b><span class="muted small">Der Link öffnet die Webseite. Dort anmelden oder registrieren.</span></div>
     </div>
-    <p class="muted small" style="margin-top:28px;max-width:70ch">Datenschutz: Öffentlich sichtbar ist nur die Zahl der Anwesenden. Eine vollständig anonymisierte Live-Ansicht des Innenraums wäre denkbar, sofern sie technisch und datenschutzrechtlich sinnvoll umsetzbar ist.</p>
+    <p class="muted small" style="margin-top:28px;max-width:70ch"><b style="color:var(--ink)">Mehrere Standorte:</b> Wenn der Club wächst (Wien, Graz und weitere), öffnet derselbe persönliche QR-Code die Tür an allen Standorten.</p>
+    <p class="muted small" style="margin-top:14px;max-width:70ch">Datenschutz: Öffentlich sichtbar ist nur die Zahl der Anwesenden. Eine vollständig anonymisierte Live-Ansicht des Innenraums wäre denkbar, sofern sie technisch und datenschutzrechtlich sinnvoll umsetzbar ist.</p>
   </div>
 </section>
 
@@ -388,11 +473,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 <section id="demo">
   <div class="wrap">
     <div class="label"><b>05</b> Zum Ausprobieren <span class="tag demo">DEMO</span></div>
-    <h2 style="margin-bottom:28px">Live, Tische, Spielebörse, Forum.</h2>
+    <h2 style="margin-bottom:28px">Live, Tische, Spielebörse, Kalender, Forum.</h2>
     <div class="tabs" role="tablist" aria-label="Funktionen der Webseite">
       <button role="tab" aria-selected="true" aria-controls="p-live" id="t-live">Live</button>
       <button role="tab" aria-selected="false" aria-controls="p-tisch" id="t-tisch">Tische</button>
       <button role="tab" aria-selected="false" aria-controls="p-boerse" id="t-boerse">Spielebörse</button>
+      <button role="tab" aria-selected="false" aria-controls="p-kal" id="t-kal">Spielkalender</button>
       <button role="tab" aria-selected="false" aria-controls="p-forum" id="t-forum">Forum</button>
     </div>
 
@@ -424,14 +510,41 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
     </div>
 
     <div class="pane" id="p-boerse" role="tabpanel" aria-labelledby="t-boerse" hidden>
-      <p class="muted" style="max-width:62ch">Auf der Spielebörse suchen Mitglieder gezielt Mitspieler für bestimmte Brett- und Kartenspiele.</p>
-      <div class="chips" id="chips"><button class="chip" aria-pressed="true" data-f="alle">Alle</button><button class="chip" aria-pressed="false" data-f="Brettspiel">Brettspiel</button><button class="chip" aria-pressed="false" data-f="Kartenspiel">Kartenspiel</button><button class="chip" aria-pressed="false" data-f="TCG">TCG</button></div>
-      <div class="list" id="bList"></div>
-      <form class="mini-form" id="bForm"><div><label for="bg">Ich suche Mitspieler für</label><input type="text" id="bg" placeholder="z. B. Azul" required></div><div><label for="bw">Wann</label><input type="text" id="bw" placeholder="z. B. Fr 19:00"></div><div><label for="bt">Art</label><select id="bt"><option>Brettspiel</option><option>Kartenspiel</option><option>TCG</option></select></div><button class="btn" type="submit">Eintragen</button></form>
-      <p class="caption">Demo: Einträge bleiben nur bis zum Neuladen.</p>
+      <p class="muted" style="max-width:66ch">Wer ein bestimmtes Brettspiel spielen möchte, stellt ein Inserat ein. Andere melden sich über den Chat, und gemeinsam wird ein Termin festgelegt. Nach dem Termin wird das Inserat automatisch gelöscht.</p>
+      <div class="bsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="text" id="bq" placeholder="Brettspiel suchen" aria-label="Brettspiel suchen"></div>
+      <div class="bgrid" id="bGrid"></div>
+      <p class="muted" id="bNone" style="display:none">Kein Inserat gefunden. Erstellen Sie unten ein eigenes.</p>
+      <div class="toast" id="bToast" role="status"></div>
+      <div class="card soft" style="margin-top:32px">
+        <h3>Eigenes Inserat erstellen</h3>
+        <form id="bForm">
+          <div class="fgrid">
+            <div><label for="bg">Spiel</label><input type="text" id="bg" placeholder="z. B. Azul" required></div>
+            <div><label for="bt">Art</label><select id="bt"><option>Brettspiel</option><option>Kartenspiel</option></select></div>
+            <div><label for="bd">Tag</label><select id="bd"></select></div>
+            <div><label for="bh">Uhrzeit</label><select id="bh"></select></div>
+            <div><label for="bn">Gesuchte Mitspieler</label><select id="bn"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></div>
+          </div>
+          <button class="btn" type="submit">Inserat erstellen</button>
+        </form>
+      </div>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:28px"><button class="btn ghost sm" id="bFF" type="button">Einen Tag vorspulen (Demo)</button><span class="muted small">Demo-Datum: <b id="bNow"></b> · Abgelaufene Inserate verschwinden von selbst.</span></div>
+      <p class="caption">Die Cover sind hier nur Farbflächen. Im Betrieb kämen die echten Spielcover dazu. Inserate und Chats bleiben nur bis zum Neuladen.</p>
     </div>
 
-    <div class="pane" id="p-forum" role="tabpanel" aria-labelledby="t-forum" hidden>
+    <div class="pane" id="p-kal" role="tabpanel" aria-labelledby="t-kal" hidden>
+      <p class="muted" style="max-width:66ch">Tragen Sie ein, an welchen Tagen Sie Zeit zum Spielen haben, und wählen Sie per Hashtag, worauf Sie Lust haben. So sehen Sie, wer am gleichen Tag Zeit und Lust auf dasselbe hat.</p>
+      <div class="grid g2" style="gap:40px;align-items:start">
+        <div><h3>1. An welchen Tagen haben Sie Zeit?</h3><div class="cal" id="cal"></div></div>
+        <div><h3>2. Worauf haben Sie Lust?</h3><input type="text" id="hq" placeholder="Hashtag suchen, z. B. Koop" aria-label="Hashtag suchen"><div class="tagbox" id="tagSel"></div><div class="sug" id="tagSug"></div></div>
+      </div>
+      <h3 style="margin-top:36px">Passende Mitspieler</h3>
+      <div id="mList"></div>
+      <p style="margin-top:14px"><button class="chip" id="ignT" type="button" style="display:none"></button></p>
+      <p class="caption">Beispielpersonen sind erfunden. Mit „Ignorieren“ blenden Sie bestimmte Mitglieder dauerhaft aus.</p>
+    </div>
+
+<div class="pane" id="p-forum" role="tabpanel" aria-labelledby="t-forum" hidden>
       <p class="muted" style="max-width:62ch">Im Forum tauschen sich Mitglieder aus und vereinbaren Spieltermine.</p>
       <div class="list" id="fList"></div>
       <form class="mini-form" id="fForm" style="grid-template-columns:1fr auto"><div><label for="ft">Neues Thema</label><input type="text" id="ft" placeholder="z. B. Wer hat Lust auf einen Kartenabend?" required></div><button class="btn" type="submit">Beitrag erstellen</button></form>
@@ -451,7 +564,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
       </div>
       <div class="specs" style="grid-template-columns:1fr;border-top:1px solid var(--line)">
         <div style="padding-left:0;border-left:0"><b>01</b><span>Eigene Spiele, Getränke und Speisen mitbringen oder Essen bei einem Lieferdienst bestellen</span></div>
-        <div style="padding-left:0;border-left:0"><b>02</b><span>Bewusst keine klassische Gastronomie und kein damit verbundener Aufwand</span></div>
+        <div style="padding-left:0;border-left:0"><b>02</b><span>Bewusst keine Gastronomie und kein Direktverkauf, damit man in Ruhe spielen und Spaß haben kann</span></div>
         <div style="padding-left:0;border-left:0"><b>03</b><span>Während der gesamten Öffnungszeit ist mindestens eine verantwortliche Person vor Ort</span></div>
         <div style="padding-left:0;border-left:0"><b>04</b><span>Sauberkeit, Ordnung, ausreichende Belüftung und respektvoller Umgang</span></div>
       </div>
@@ -470,7 +583,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
   <div class="wrap">
     <div class="label"><b>07</b> Die Betreuungsperson</div>
     <div class="grid g2" style="gap:64px">
-      <div><h2>Immer jemand vor Ort.</h2><p class="lead">Jeder neue Gast kann das Lokal einmal kostenlos kennenlernen. Danach wählt er zwischen Tageskarte und Monatsmitgliedschaft.</p></div>
+      <div><h2>Immer jemand vor Ort.</h2><p class="lead">Jeder neue Gast kann das Lokal einmal kostenlos kennenlernen. Danach wählt er zwischen Tageskarte und Monatsmitgliedschaft.</p>
+        <div class="card soft" style="margin-top:28px"><span class="tag demo" style="margin:0 0 10px">Geplant</span><h3>Das Team wächst mit dem Club</h3><p class="muted small" style="margin:0">Mitarbeitende sollen am Erfolg beteiligt werden: Je nach Entwicklung der Mitgliederzahlen gibt es zusätzliche Prämien. Zufriedene, motivierte Menschen sorgen für eine angenehme Atmosphäre und ein besseres Erlebnis für alle Gäste.</p></div></div>
       <div class="specs" style="grid-template-columns:1fr;border-top:1px solid var(--line)">
         <div style="padding-left:0;border-left:0"><b>01</b><span>Reinigung und Pflege des Lokals</span></div>
         <div style="padding-left:0;border-left:0"><b>02</b><span>Regelmäßige Belüftung und Kontrolle des Raumklimas</span></div>
@@ -505,7 +619,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
     <div class="grid g2" style="gap:20px">
       <article class="card story"><span class="tag demo">Beispielgeschichte · erfunden</span><h3>Neu in Linz, nach drei Wochen Stammgast</h3><p class="muted" style="margin:0">Mara zieht für einen neuen Job nach Linz und kennt niemanden. Beim kostenlosen Schnuppern setzt sich die Betreuungsperson zu ihr an den Tisch. Heute hat sie eine feste Runde, die sich jeden Donnerstag trifft.</p></article>
       <article class="card story"><span class="tag demo">Beispielgeschichte · erfunden</span><h3>Die Spielebörse findet die vierte Person</h3><p class="muted" style="margin:0">Jonas sucht seit Monaten Mitspieler für ein langes Strategiespiel. Ein Eintrag auf der Spielebörse, drei Antworten, und am Samstag ist der Tisch voll. Die Runde spielt seither die ganze Kampagne zusammen.</p></article>
-      <article class="card story"><span class="tag demo">Beispielgeschichte · erfunden</span><h3>Vom Kartenabend zur Turnierrunde</h3><p class="muted" style="margin:0">Eine Gruppe Sammelkartenspieler trifft sich im Club zum Testen neuer Decks. Aus drei Freunden werden zwölf, und aus dem Freitagabend wird ein regelmäßiges Mini-Turnier.</p></article>
+      <article class="card story"><span class="tag demo">Beispielgeschichte · erfunden</span><h3>Vom Kartenabend zur Turnierrunde</h3><p class="muted" style="margin:0">Eine Gruppe Kartenspieler trifft sich im Club jeden Freitag. Aus drei Freunden werden zwölf, und aus dem Spielabend wird ein regelmäßiges Mini-Turnier.</p></article>
       <article class="card story"><span class="tag demo">Beispielgeschichte · erfunden</span><h3>Aus Fremden wurden Freunde</h3><p class="muted" style="margin:0">Zwei Gäste teilen sich zufällig einen Tisch, weil sonst nichts frei war. Das Spiel dauert drei Stunden. Heute planen sie ihre Spielabende gemeinsam im Forum.</p></article>
     </div>
 
@@ -513,7 +627,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
     <div class="timeline">
       <div><b>Linz</b><span class="muted small">Erster Standort. Das Konzept wird erprobt.</span></div>
       <div class="future"><b>Wien und Graz</b><span class="muted small">Weitere Standorte, betrieben von jeweils zwei angestellten Betreuungspersonen.</span></div>
-      <div class="future"><b>Überregional</b><span class="muted small">Webseite, Mitgliedschaft, Ausstattung und Abläufe lassen sich auf neue Orte übertragen.</span></div>
+      <div class="future"><b>Überregional</b><span class="muted small">Mitglieder kommen mit demselben QR-Code an allen Standorten hinein. Ausstattung und Abläufe lassen sich übertragen.</span></div>
       <div class="future"><b>Eine Marke</b><span class="muted small">Für Gemeinschaft, Freiheit, Fairness und eine angenehme Spielatmosphäre.</span></div>
     </div>
     <p class="caption">Vision, nicht bereits Erreichtes. Offene Kreise stehen für Zukunftsschritte.</p>
@@ -591,6 +705,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
   <div><a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a> · <a href="#top">Nach oben ↑</a><br><span style="opacity:.8">Design und Ideen (Lärmsignal, Preisrechner): Prof. DI Andreas Neuhold, <a href="mailto:andreas.neuhold@gmail.com">andreas.neuhold@gmail.com</a></span></div>
 </div></footer>
 
+
+<div class="modal" id="modal"><div class="chat" role="dialog" aria-modal="true" aria-labelledby="chT">
+  <header><div><b id="chT">Chat</b><div class="muted small" id="chS"></div></div><button class="x" id="chX" type="button" aria-label="Chat schließen">×</button></header>
+  <div class="msgs" id="msgs"></div>
+  <div class="term"><select id="chD" aria-label="Tag"></select><select id="chH" aria-label="Uhrzeit"></select><button class="btn sm" id="chSet" type="button">Termin festlegen</button><button class="btn ghost sm" id="chInv" type="button">Begleitung ohne Konto einladen</button></div>
+  <form id="chForm"><input type="text" id="chIn" placeholder="Nachricht schreiben …" autocomplete="off" aria-label="Nachricht"><button class="btn sm" type="submit">Senden</button></form>
+</div></div>
 <script>
 (function(){
 function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
@@ -634,18 +755,14 @@ function showTab(t){tabs.forEach(function(b){var on=b===t;b.setAttribute('aria-s
 tabs.forEach(function(b){b.onclick=function(){showTab(b)};b.onkeydown=function(e){var i=tabs.indexOf(b);if(e.key==='ArrowRight'){tabs[(i+1)%tabs.length].focus();showTab(tabs[(i+1)%tabs.length])}if(e.key==='ArrowLeft'){tabs[(i+tabs.length-1)%tabs.length].focus();showTab(tabs[(i+tabs.length-1)%tabs.length])}}});
 
 /* Tischreservierung */
-var T=[
- {id:'1',x:6,y:20,w:15,h:12,r:1},{id:'2',x:27,y:20,w:15,h:12,r:0},{id:'3',x:48,y:20,w:15,h:12,r:1},
- {id:'4',x:6,y:42,w:15,h:12,r:0},{id:'5',x:27,y:42,w:15,h:12,r:1},{id:'6',x:48,y:42,w:15,h:12,r:0},
- {id:'7',x:6,y:64,w:15,h:12,r:0},{id:'8',x:27,y:64,w:15,h:12,r:0},{id:'9',x:48,y:64,w:15,h:12,r:1},
- {id:'10',x:70,y:20,w:23,h:14,r:0},{id:'11',x:70,y:44,w:23,h:14,r:1},{id:'12',x:70,y:68,w:23,h:14,r:0}
-];
+var T=[],cols=[6,24,62,80],rows=[18,40,62],RS={2:1,5:1,8:1,9:1,12:1},tn=0;
+rows.forEach(function(y){cols.forEach(function(x){tn++;T.push({id:String(tn),x:x,y:y,w:14,h:12,r:RS[tn]?1:0})})});
 var sel=null,plan=$('#plan');
 var d0=new Date();d0.setDate(d0.getDate()+1);$('#rd').value=d0.getFullYear()+'-'+pad(d0.getMonth()+1)+'-'+pad(d0.getDate());
 for(var h=16;h<=22;h++){[0,30].forEach(function(m){$('#rt').insertAdjacentHTML('beforeend','<option>'+pad(h)+':'+pad(m)+'</option>')})}
 $('#rt').value='18:00';
 function drawPlan(){
-  var html='<div class="z" style="left:30%;top:4%;width:18%;height:9%">Automat 1</div><div class="z" style="left:50%;top:4%;width:18%;height:9%">Automat 2 · TCG</div><div class="z" style="left:6%;top:88%;width:22%;height:8%">Regal</div><div class="z" style="left:70%;top:90%;width:23%;height:7%">Eingang</div>';
+  var html='<div class="z" style="left:41%;top:3%;width:18%;height:11%">Automat<br>Getränke und Essen</div><div class="z" style="left:6%;top:88%;width:22%;height:8%">Regal</div><div class="z" style="left:41%;top:90%;width:18%;height:7%">Eingang</div><div class="z" style="left:40%;top:44%;width:20%;height:9%;border-style:dashed;opacity:.6">breiter Durchgang</div>';
   T.forEach(function(t){
     var busy=t.r&&(hash($('#rd').value+$('#rt').value+t.id)%100<35);
     var cls='t '+(t.r?(busy?'busy':'res'):'open')+(sel===t.id?' sel':'');
@@ -664,14 +781,151 @@ $('#rBtn').onclick=function(){
 };
 
 /* Spielebörse */
-var B=[{g:'Terraforming Mars',w:'Sa 18:00',t:'Brettspiel',n:2},{g:'Skat',w:'Mi 19:30',t:'Kartenspiel',n:1},{g:'Magic: Draft-Abend',w:'Fr 19:00',t:'TCG',n:5},{g:'Pandemie (kooperativ)',w:'So 17:00',t:'Brettspiel',n:3}];
-var filt='alle';
-function drawB(){
-  $('#bList').innerHTML=B.filter(function(x){return filt==='alle'||x.t===filt}).map(function(x){return '<div class="it"><div><b>'+esc(x.g)+'</b><div class="meta">'+esc(x.t)+' · '+esc(x.w)+'</div></div><span class="tag">'+(x.n?x.n+' gesucht':'Anfrage')+'</span></div>'}).join('')||'<div class="it"><span class="muted">Keine Einträge in dieser Kategorie.</span></div>';
+function today0(){var d=new Date();d.setHours(0,0,0,0);return d}
+function addD(n){var d=today0();d.setDate(d.getDate()+n);return d}
+function fd(d){return pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'}
+function fdw(d){return ['So','Mo','Di','Mi','Do','Fr','Sa'][d.getDay()]+' '+fd(d)}
+var shift=0,nid=10,lastGone=null,lastBtn=null,cur=null;
+var PAL=[['#3b3bd9','#8f5cff'],['#0f8f7a','#35d0a8'],['#d94b3b','#ff9a5c'],['#1f2a44','#4a6fa5'],['#b3366b','#ff6fa8'],['#6b4f1d','#e3b448']];
+var L=[
+ {id:1,g:"Aeon's End",t:'Brettspiel',c:-4,p:3,h:'17:00',n:2},
+ {id:2,g:'Azul',t:'Brettspiel',c:-2,p:1,h:'19:00',n:1},
+ {id:3,g:'Skat',t:'Kartenspiel',c:-1,p:0,h:'19:30',n:1},
+ {id:4,g:'Pandemie',t:'Brettspiel',c:-3,p:6,h:'17:00',n:3},
+ {id:5,g:'Carcassonne',t:'Brettspiel',c:-1,p:5,h:'16:30',n:2},
+ {id:6,g:'Wingspan',t:'Brettspiel',c:0,p:8,h:'18:00',n:2}
+];
+var CH={},PARTNER={1:'Anna',2:'Jonas',3:'Lena',4:'Marko',5:'Tina',6:'Anna'};
+var REPL=['Klingt gut, ich bin dabei!','Super, ich freue mich darauf.','Ich bringe gerne eine Erweiterung mit.','Perfekt, dann bis dahin!'];
+function cover(g,t){
+  var p=PAL[hash(g)%PAL.length],k=hash(g+'x')%3,pat;
+  if(k===0)pat='<circle cx="80" cy="56" r="46" fill="rgba(255,255,255,.14)"/><circle cx="34" cy="112" r="30" fill="rgba(255,255,255,.1)"/>';
+  else if(k===1)pat='<path d="M0 90L120 20V70L0 140Z" fill="rgba(255,255,255,.13)"/><path d="M0 140L120 70V120L0 190Z" fill="rgba(255,255,255,.09)"/>';
+  else pat='<rect x="14" y="14" width="60" height="60" rx="12" fill="rgba(255,255,255,.14)" transform="rotate(12 44 44)"/><rect x="60" y="70" width="50" height="50" rx="10" fill="rgba(255,255,255,.1)" transform="rotate(-10 85 95)"/>';
+  return '<div class="cover" style="background:linear-gradient(160deg,'+p[0]+','+p[1]+')"><svg class="pat" viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+pat+'</svg><small>'+esc(t)+'</small><b>'+esc(g)+'</b></div>';
 }
-$$('#chips .chip').forEach(function(c){c.onclick=function(){filt=c.dataset.f;$$('#chips .chip').forEach(function(o){o.setAttribute('aria-pressed',o===c)});drawB()}});
-$('#bForm').onsubmit=function(e){e.preventDefault();B.unshift({g:$('#bg').value.trim(),w:$('#bw').value.trim()||'nach Absprache',t:$('#bt').value,n:2});$('#bg').value='';$('#bw').value='';filt='alle';$$('#chips .chip').forEach(function(o){o.setAttribute('aria-pressed',o.dataset.f==='alle')});drawB()};
+function card(x){
+  var cd=addD(x.c),pd=addD(x.p);
+  return '<article class="bcard'+(x.fx?' fixed':'')+'"><div class="top"><button class="chatbtn" type="button" data-chat="'+x.id+'" aria-label="Chat zu '+esc(x.g)+' öffnen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg>Chat</button><div class="dates">erstellt <b>'+fd(cd)+'</b><br>läuft ab <b>'+fd(pd)+'</b></div></div>'+cover(x.g,x.t)+'<div class="info"><b>'+esc(x.g)+'</b><span class="muted">'+fdw(pd)+', '+esc(x.h)+' Uhr</span><span class="muted">'+(x.n?x.n+' Mitspieler gesucht':'Runde ist voll')+'</span></div></article>';
+}
+function drawB(){
+  var q=$('#bq').value.trim().toLowerCase();
+  var a=L.filter(function(x){return x.p>=shift&&(!q||x.g.toLowerCase().indexOf(q)>-1)});
+  $('#bGrid').innerHTML=a.map(card).join('');
+  $('#bNone').style.display=a.length?'none':'block';
+  $('#bNow').textContent=fdw(addD(shift));
+}
+function timeOpts(){var s='';for(var h=16;h<=22;h++){[0,30].forEach(function(m){s+='<option>'+pad(h)+':'+pad(m)+'</option>'})}return s}
+function dayOpts(){var s='';for(var i=0;i<14;i++){s+='<option value="'+(shift+i)+'">'+fdw(addD(shift+i))+'</option>'}return s}
+function fillForm(){$('#bd').innerHTML=dayOpts()}
+$('#bh').innerHTML=timeOpts();$('#bh').value='18:00';fillForm();
+$('#bq').oninput=drawB;
+$('#bForm').onsubmit=function(e){
+  e.preventDefault();var g=$('#bg').value.trim();if(!g)return;
+  L.unshift({id:nid++,g:g,t:$('#bt').value,c:shift,p:+$('#bd').value,h:$('#bh').value,n:+$('#bn').value});
+  $('#bg').value='';$('#bq').value='';$('#bToast').classList.remove('show');drawB();
+};
+$('#bFF').onclick=function(){
+  shift++;
+  var gone=L.filter(function(x){return x.p<shift});
+  L=L.filter(function(x){return x.p>=shift});
+  var tt=$('#bToast');
+  if(gone.length){
+    lastGone=gone[0];
+    tt.innerHTML='<b>'+gone.length+(gone.length===1?' Inserat ist':' Inserate sind')+' abgelaufen und '+(gone.length===1?'wurde':'wurden')+' automatisch gelöscht:</b> '+gone.map(function(x){return esc(x.g)}).join(', ')+'.<br>Lust auf eine weitere Runde? <button class="chatbtn" type="button" id="bAgain" style="margin-top:8px">Ähnliches Inserat erstellen</button>';
+    tt.classList.add('show');
+    $('#bAgain').onclick=function(){$('#bg').value=lastGone.g;$('#bt').value=lastGone.t;$('#bg').focus()};
+  }else{tt.classList.remove('show')}
+  fillForm();drawB();
+};
+/* Chat */
+function findL(id){return L.filter(function(x){return x.id===id})[0]}
+function chHead(){$('#chS').textContent='Termin: '+fdw(addD(cur.p))+', '+cur.h+' Uhr'+(cur.fx?' · fixiert':'')+' · läuft danach ab'}
+function drawMsgs(){
+  $('#msgs').innerHTML=CH[cur.id].map(function(m){
+    return m.s?'<div class="msg sys">'+esc(m.t)+'</div>':m.me?'<div class="msg me">'+esc(m.t)+'</div>':'<div class="msg"><small>'+esc(m.w)+'</small>'+esc(m.t)+'</div>';
+  }).join('');
+  var m=$('#msgs');m.scrollTop=m.scrollHeight;
+}
+function say(o){CH[cur.id].push(o);drawMsgs()}
+function reply(){var c=cur;setTimeout(function(){CH[c.id].push({w:PARTNER[c.id]||'Mitglied',t:REPL[Math.floor(Math.random()*REPL.length)]});if(cur===c)drawMsgs()},700)}
+function chatOpen(id){
+  var x=findL(id);if(!x)return;cur=x;
+  if(!CH[id])CH[id]=[{s:1,t:'Demo: Nachrichten bleiben nur auf dieser Seite.'},{w:PARTNER[id]||'Mitglied',t:'Hallo! Ich möchte '+x.g+' gerne mitspielen. Passt dir der Termin im Inserat?'}];
+  $('#chT').textContent=x.g;chHead();
+  $('#chD').innerHTML=dayOpts();$('#chD').value=String(x.p);
+  $('#chH').innerHTML=timeOpts();$('#chH').value=x.h;
+  drawMsgs();$('#modal').classList.add('show');$('#chIn').focus();
+}
+function chatClose(){$('#modal').classList.remove('show');cur=null;if(lastBtn&&document.body.contains(lastBtn))lastBtn.focus()}
+$('#bGrid').onclick=function(e){var b=e.target.closest('[data-chat]');if(b){lastBtn=b;chatOpen(+b.dataset.chat)}};
+$('#chX').onclick=chatClose;
+$('#modal').onclick=function(e){if(e.target===$('#modal'))chatClose()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&cur)chatClose()});
+$('#chForm').onsubmit=function(e){e.preventDefault();var v=$('#chIn').value.trim();if(!v)return;say({me:1,t:v});$('#chIn').value='';reply()};
+$('#chSet').onclick=function(){
+  cur.p=+$('#chD').value;cur.h=$('#chH').value;cur.fx=true;
+  say({s:1,t:'Termin fixiert: '+fdw(addD(cur.p))+', '+cur.h+' Uhr. Nach diesem Tag läuft das Inserat ab und wird automatisch gelöscht.'});
+  chHead();drawB();reply();
+};
+$('#chInv').onclick=function(){
+  var k=Math.random().toString(36).slice(2,8);
+  say({s:1,t:'Einladungslink (Demo): club.example/gast/'+k+'. Ihre Begleitung kann ohne eigenes Konto am Termin teilnehmen und wird am Eingang von der Betreuungsperson angemeldet.'});
+};
 drawB();
+
+/* Spielkalender */
+var KD=14,mySel={3:true},myTags={'#Brettspiele':true},ign={},showIgn=false;
+var TAGS=['#Brettspiele','#Kartenspiele','#Kooperativ','#Strategie','#Familie','#Einsteiger','#AeonsEnd','#Pokémon','#Partyspiele','#Wettkampf'];
+var MEM=[
+ {n:'Anna',t:['#Brettspiele','#Kooperativ','#AeonsEnd'],d:[1,3,4,8]},
+ {n:'Jonas',t:['#Brettspiele','#Strategie','#AeonsEnd'],d:[2,3,9]},
+ {n:'Lena',t:['#Kartenspiele','#Familie','#Einsteiger'],d:[1,5,6,12]},
+ {n:'Marko',t:['#Pokémon','#Kartenspiele','#Wettkampf'],d:[3,4,10]},
+ {n:'Tina',t:['#Kooperativ','#Familie','#Brettspiele'],d:[3,8,11]}
+];
+function drawCal(){
+  var s='',wd=(today0().getDay()+6)%7,i;
+  ['Mo','Di','Mi','Do','Fr','Sa','So'].forEach(function(w){s+='<div class="h">'+w+'</div>'});
+  for(i=0;i<wd;i++)s+='<button class="d blank" tabindex="-1" disabled aria-hidden="true"></button>';
+  for(i=0;i<KD;i++){var d=addD(i);s+='<button type="button" class="d" data-d="'+i+'" aria-pressed="'+(!!mySel[i])+'">'+d.getDate()+'<small>'+pad(d.getMonth()+1)+'.</small></button>'}
+  $('#cal').innerHTML=s;
+}
+function drawTags(){
+  var q=$('#hq').value.trim().replace(/^#/,'').toLowerCase();
+  $('#tagSel').innerHTML=TAGS.filter(function(t){return myTags[t]}).map(function(t){return '<button type="button" class="htag on" data-t="'+t+'" aria-label="'+t+' entfernen">'+t+' ×</button>'}).join('');
+  var s=TAGS.filter(function(t){return !myTags[t]&&(!q||t.toLowerCase().indexOf(q)>-1)}).slice(0,8);
+  $('#tagSug').innerHTML=s.length?s.map(function(t){return '<button type="button" class="htag" data-t="'+t+'">'+t+'</button>'}).join(''):'<span class="muted small">Kein vordefinierter Hashtag gefunden.</span>';
+}
+function drawMatch(){
+  var days=[],tags=[],box=$('#mList');
+  Object.keys(mySel).forEach(function(k){if(mySel[k])days.push(+k)});
+  TAGS.forEach(function(t){if(myTags[t])tags.push(t)});
+  if(!days.length){box.innerHTML='<p class="muted small">Wählen Sie oben mindestens einen Tag, an dem Sie Zeit haben.</p>';$('#ignT').style.display='none';return}
+  var nIgn=0,html='';
+  MEM.forEach(function(m){
+    var cd=m.d.filter(function(d){return days.indexOf(d)>-1}),sh=m.t.filter(function(t){return tags.indexOf(t)>-1});
+    if(!cd.length||(tags.length&&!sh.length))return;
+    var ig=!!ign[m.n];if(ig)nIgn++;if(ig&&!showIgn)return;
+    html+='<div class="match"><div><b>'+esc(m.n)+'</b><div class="muted small">Zeit am '+cd.map(function(d){return fdw(addD(d))}).join(', ')+'</div><div class="muted small">'+(tags.length?sh:m.t).join(' ')+'</div></div><button type="button" class="chip" data-ig="'+esc(m.n)+'">'+(ig?'Wieder einblenden':'Ignorieren')+'</button></div>';
+  });
+  box.innerHTML=html||'<p class="muted small">Noch niemand mit passenden Tagen und Hashtags. Wählen Sie weitere Tage oder Hashtags.</p>';
+  var bt=$('#ignT');bt.style.display=nIgn?'inline-flex':'none';bt.textContent=showIgn?'Ignorierte ausblenden':'Ignorierte anzeigen ('+nIgn+')';
+}
+$('#cal').onclick=function(e){var b=e.target.closest('button.d');if(!b||b.disabled)return;var i=b.dataset.d;mySel[i]=!mySel[i];drawCal();drawMatch()};
+$('#p-kal').addEventListener('click',function(e){var b=e.target.closest('.htag');if(b){myTags[b.dataset.t]=!myTags[b.dataset.t];drawTags();drawMatch()}});
+$('#hq').oninput=drawTags;
+$('#mList').onclick=function(e){var b=e.target.closest('[data-ig]');if(b){ign[b.dataset.ig]=!ign[b.dataset.ig];drawMatch()}};
+$('#ignT').onclick=function(){showIgn=!showIgn;drawMatch()};
+drawCal();drawTags();drawMatch();
+
+/* Flexible Tische */
+function ts(j){
+  $('#tsvg').classList.toggle('joined',j);
+  $('#tsOne').setAttribute('aria-pressed',!j);$('#tsTwo').setAttribute('aria-pressed',j);
+  $('#tsTxt').textContent=j?'Eine große Spielfläche, doppelt so breit, für ein großes Brettspiel mit bis zu sechs Personen.':'Zwei Tische für zwei kleine Runden mit je vier Personen.';
+}
+$('#tsOne').onclick=function(){ts(false)};$('#tsTwo').onclick=function(){ts(true)};ts(false);
 
 /* Forum */
 var F=[{t:'Wer hat Lust auf einen Kartenabend am Freitag?',a:'Lena',r:7},{t:'Tipps für Einsteiger: Welche Spiele zuerst?',a:'Jonas',r:12},{t:'Suche feste Runde für Rollenspiel-Brettspiele',a:'Mara',r:4}];
